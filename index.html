@@ -45,6 +45,37 @@
             text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
         }
 
+/* Поле поиска */
+.search-container {
+    display: flex;
+    justify-content: flex-end; /* выравнивание по правому краю */
+    margin-bottom: 15px;
+}
+
+.search-input {
+    width: 200px; /* примерно половина карточки страны */
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-input:focus {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: #667eea;
+    width: 250px; /* при фокусе немного расширяется */
+}
+        
         /* Стили для блока фильтров */
         .filters {
             display: flex;
@@ -148,6 +179,11 @@
         <h1>🌍 Энциклопедия стран мира</h1>
         <p class="subtitle">Выбери страну, чтобы узнать о ней больше</p>
 
+<!-- Поле поиска -->
+<div class="search-container">
+    <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск страны..." oninput="searchCountries()">
+</div>
+        
         <!-- Блок фильтров -->
         <div class="filters">
             <div class="filter-group">
@@ -237,29 +273,49 @@
         </div>
     </div>
 
-    <!-- JavaScript для сортировки -->
-    <script>
-        function sortCountries(criteria, order) {
-            const grid = document.getElementById('countriesGrid');
-            const cards = Array.from(grid.querySelectorAll('.country-card'));
+   <script>
+    // Сортировка
+    function sortCountries(criteria, order) {
+        const grid = document.getElementById('countriesGrid');
+        const cards = Array.from(grid.querySelectorAll('.country-card'));
+        
+        cards.sort((a, b) => {
+            let valueA, valueB;
             
-            cards.sort((a, b) => {
-                let valueA, valueB;
-                
-                if (criteria === 'name') {
-                    valueA = a.getAttribute('data-name');
-                    valueB = b.getAttribute('data-name');
-                    return order === 'asc' 
-                        ? valueA.localeCompare(valueB, 'ru') 
-                        : valueB.localeCompare(valueA, 'ru');
-                } else {
-                    valueA = parseFloat(a.getAttribute('data-' + criteria));
-                    valueB = parseFloat(b.getAttribute('data-' + criteria));
-                    return order === 'asc' ? valueA - valueB : valueB - valueA;
-                }
-            });
-            
-            cards.forEach(card => grid.appendChild(card));
+            if (criteria === 'name') {
+                valueA = a.getAttribute('data-name');
+                valueB = b.getAttribute('data-name');
+                return order === 'asc' 
+                    ? valueA.localeCompare(valueB, 'ru') 
+                    : valueB.localeCompare(valueA, 'ru');
+            } else {
+                valueA = parseFloat(a.getAttribute('data-' + criteria));
+                valueB = parseFloat(b.getAttribute('data-' + criteria));
+                return order === 'asc' ? valueA - valueB : valueB - valueA;
+            }
+        });
+        
+        cards.forEach(card => grid.appendChild(card));
+        
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    // Поиск по алфавиту
+    function searchCountries() {
+        const searchText = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.querySelectorAll('.country-card');
+        
+        cards.forEach(card => {
+            const countryName = card.getAttribute('data-name').toLowerCase();
+            if (countryName.includes(searchText)) {
+                card.style.display = 'block'; // показываем, если совпадает
+            } else {
+                card.style.display = 'none'; // скрываем, если не совпадает
+            }
+        });
+    }
+</script>
             
             // Подсветка активной кнопки
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
