@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <title>🌍 Энциклопедия стран мира</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-    <title>Энциклопедия стран мира</title>
     <style>
         * {
             margin: 0;
@@ -11,7 +11,7 @@
             box-sizing: border-box;
         }
 
-       body {
+   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: 
         linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%),
@@ -41,8 +41,57 @@
             text-align: center;
             color: rgba(255,255,255,0.95);
             font-size: 18px;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
             text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Стили для блока фильтров */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-label {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 5px;
         }
 
         .countries-grid {
@@ -51,28 +100,27 @@
             gap: 30px;
         }
 
-     .country-card {
-    background: rgba(255, 255, 255, 0.5); /* 50% прозрачности */
-    backdrop-filter: blur(8px);           /* размытие фона за карточкой */
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.3); /* лёгкая рамка */
-    border-radius: 20px;
-    padding: 30px;
-    text-decoration: none;
-    color: #333;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    cursor: pointer;
-    display: block;
-    text-align: center;
-}
+        .country-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: block;
+            text-align: center;
+        }
 
         .country-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
         }
 
-        /* Стили для картинки флага */
         .flag {
             width: 150px;
             height: 100px;
@@ -100,71 +148,123 @@
         <h1>🌍 Энциклопедия стран мира</h1>
         <p class="subtitle">Выбери страну, чтобы узнать о ней больше</p>
 
-        <div class="countries-grid">
+        <!-- Блок фильтров -->
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label">Алфавит:</span>
+                <button class="filter-btn" onclick="sortCountries('name', 'asc')">А → Я</button>
+                <button class="filter-btn" onclick="sortCountries('name', 'desc')">Я → А</button>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Площадь:</span>
+                <button class="filter-btn" onclick="sortCountries('area', 'asc')">Меньше → Больше</button>
+                <button class="filter-btn" onclick="sortCountries('area', 'desc')">Больше → Меньше</button>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Население:</span>
+                <button class="filter-btn" onclick="sortCountries('population', 'asc')">Меньше → Больше</button>
+                <button class="filter-btn" onclick="sortCountries('population', 'desc')">Больше → Меньше</button>
+            </div>
+        </div>
+
+        <div class="countries-grid" id="countriesGrid">
             
             <!-- Россия -->
-            <a href="russia.html" target="_blank" class="country-card">
+            <a href="russia.html" target="_blank" class="country-card" data-name="Россия" data-area="17.1" data-population="146">
                 <img src="https://flagcdn.com/w320/ru.png" alt="Флаг России" class="flag">
                 <div class="country-name">Россия</div>
                 <div class="country-info">Столица: Москва</div>
             </a>
 
             <!-- США -->
-            <a href="usa.html" target="_blank" class="country-card">
+            <a href="usa.html" target="_blank" class="country-card" data-name="США" data-area="9.83" data-population="335">
                 <img src="https://flagcdn.com/w320/us.png" alt="Флаг США" class="flag">
                 <div class="country-name">США</div>
                 <div class="country-info">Столица: Вашингтон</div>
             </a>
 
             <!-- Китай -->
-            <a href="china.html" target="_blank" class="country-card">
+            <a href="china.html" target="_blank" class="country-card" data-name="Китай" data-area="9.6" data-population="1425">
                 <img src="https://flagcdn.com/w320/cn.png" alt="Флаг Китая" class="flag">
                 <div class="country-name">Китай</div>
                 <div class="country-info">Столица: Пекин</div>
             </a>
 
             <!-- Германия -->
-            <a href="germany.html" target="_blank" class="country-card">
+            <a href="germany.html" target="_blank" class="country-card" data-name="Германия" data-area="0.357" data-population="83">
                 <img src="https://flagcdn.com/w320/de.png" alt="Флаг Германии" class="flag">
                 <div class="country-name">Германия</div>
                 <div class="country-info">Столица: Берлин</div>
             </a>
 
             <!-- Япония -->
-            <a href="japan.html" target="_blank" class="country-card">
+            <a href="japan.html" target="_blank" class="country-card" data-name="Япония" data-area="0.378" data-population="123">
                 <img src="https://flagcdn.com/w320/jp.png" alt="Флаг Японии" class="flag">
                 <div class="country-name">Япония</div>
                 <div class="country-info">Столица: Токио</div>
             </a>
 
             <!-- Франция -->
-            <a href="france.html" target="_blank" class="country-card">
+            <a href="france.html" target="_blank" class="country-card" data-name="Франция" data-area="0.643" data-population="68">
                 <img src="https://flagcdn.com/w320/fr.png" alt="Флаг Франции" class="flag">
                 <div class="country-name">Франция</div>
                 <div class="country-info">Столица: Париж</div>
             </a>
+
             <!-- Канада -->
-<a href="canada.html" target="_blank" class="country-card">
-    <img src="https://flagcdn.com/w320/ca.png" alt="Флаг Канады" class="flag">
-    <div class="country-name">Канада</div>
-    <div class="country-info">Столица: Оттава</div>
-</a>
+            <a href="canada.html" target="_blank" class="country-card" data-name="Канада" data-area="9.98" data-population="40">
+                <img src="https://flagcdn.com/w320/ca.png" alt="Флаг Канады" class="flag">
+                <div class="country-name">Канада</div>
+                <div class="country-info">Столица: Оттава</div>
+            </a>
 
-<!-- Бразилия -->
-<a href="brazil.html" target="_blank" class="country-card">
-    <img src="https://flagcdn.com/w320/br.png" alt="Флаг Бразилии" class="flag">
-    <div class="country-name">Бразилия</div>
-    <div class="country-info">Столица: Бразилиа</div>
-</a>
+            <!-- Бразилия -->
+            <a href="brazil.html" target="_blank" class="country-card" data-name="Бразилия" data-area="8.51" data-population="215">
+                <img src="https://flagcdn.com/w320/br.png" alt="Флаг Бразилии" class="flag">
+                <div class="country-name">Бразилия</div>
+                <div class="country-info">Столица: Бразилиа</div>
+            </a>
 
-<!-- Австралия -->
-<a href="australia.html" target="_blank" class="country-card">
-    <img src="https://flagcdn.com/w320/au.png" alt="Флаг Австралии" class="flag">
-    <div class="country-name">Австралия</div>
-    <div class="country-info">Столица: Канберра</div>
-</a>
+            <!-- Австралия -->
+            <a href="australia.html" target="_blank" class="country-card" data-name="Австралия" data-area="7.69" data-population="26">
+                <img src="https://flagcdn.com/w320/au.png" alt="Флаг Австралии" class="flag">
+                <div class="country-name">Австралия</div>
+                <div class="country-info">Столица: Канберра</div>
+            </a>
 
         </div>
     </div>
+
+    <!-- JavaScript для сортировки -->
+    <script>
+        function sortCountries(criteria, order) {
+            const grid = document.getElementById('countriesGrid');
+            const cards = Array.from(grid.querySelectorAll('.country-card'));
+            
+            cards.sort((a, b) => {
+                let valueA, valueB;
+                
+                if (criteria === 'name') {
+                    valueA = a.getAttribute('data-name');
+                    valueB = b.getAttribute('data-name');
+                    return order === 'asc' 
+                        ? valueA.localeCompare(valueB, 'ru') 
+                        : valueB.localeCompare(valueA, 'ru');
+                } else {
+                    valueA = parseFloat(a.getAttribute('data-' + criteria));
+                    valueB = parseFloat(b.getAttribute('data-' + criteria));
+                    return order === 'asc' ? valueA - valueB : valueB - valueA;
+                }
+            });
+            
+            cards.forEach(card => grid.appendChild(card));
+            
+            // Подсветка активной кнопки
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
 </body>
 </html>
