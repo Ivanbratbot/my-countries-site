@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🌍 Энциклопедия стран мира</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: 
+        linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Equirectangular-projection.jpg/1280px-Equirectangular-projection.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.95);
+            font-size: 18px;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .country-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: block;
+            text-align: center;
+        }
+
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Стили для картинки флага */
+        .flag {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .country-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .country-info {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Энциклопедия стран мира</h1>
+        <p class="subtitle">Выбери страну, чтобы узнать о ней больше</p>
+
+        <div class="countries-grid">
+            
+            <!-- Россия -->
+            <a href="russia.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/ru.png" alt="Флаг России" class="flag">
+                <div class="country-name">Россия</div>
+                <div class="country-info">Столица: Москва</div>
+            </a>
+
+            <!-- США -->
+            <a href="usa.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/us.png" alt="Флаг США" class="flag">
+                <div class="country-name">США</div>
+                <div class="country-info">Столица: Вашингтон</div>
+            </a>
+
+            <!-- Китай -->
+            <a href="china.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/cn.png" alt="Флаг Китая" class="flag">
+                <div class="country-name">Китай</div>
+                <div class="country-info">Столица: Пекин</div>
+            </a>
+
+            <!-- Германия -->
+            <a href="germany.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/de.png" alt="Флаг Германии" class="flag">
+                <div class="country-name">Германия</div>
+                <div class="country-info">Столица: Берлин</div>
+            </a>
+
+            <!-- Япония -->
+            <a href="japan.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/jp.png" alt="Флаг Японии" class="flag">
+                <div class="country-name">Япония</div>
+                <div class="country-info">Столица: Токио</div>
+            </a>
+
+            <!-- Франция -->
+            <a href="france.html" target="_blank" class="country-card">
+                <img src="https://flagcdn.com/w320/fr.png" alt="Флаг Франции" class="flag">
+                <div class="country-name">Франция</div>
+                <div class="country-info">Столица: Париж</div>
+            </a>
+
+        </div>
+    </div>
+</body>
+</html>

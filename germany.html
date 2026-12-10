@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Германия - Информация о стране</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%),
+                url('brandenburg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .back-link:hover { background: #5568d3; }
+
+        .header { text-align: center; margin-bottom: 40px; }
+
+        .flag {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 5px solid white;
+        }
+
+        h1 { font-size: 48px; color: #222; margin-bottom: 10px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+        .subtitle { font-size: 20px; color: #444; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        .info-card:hover { transform: scale(1.05); }
+
+        .info-label { font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .info-value { font-size: 24px; font-weight: bold; color: #333; }
+
+        .description {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(248, 249, 250, 0.7);
+            border-radius: 15px;
+            line-height: 1.8;
+            color: #444;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад к списку стран</a>
+
+        <div class="header">
+            <img src="https://flagcdn.com/w320/de.png" alt="Флаг Германии" class="flag">
+            <h1>Германия</h1>
+            <p class="subtitle">Федеративная Республика Германия</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-label">Столица</div>
+                <div class="info-value">Берлин</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Население</div>
+                <div class="info-value">83 млн</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Площадь</div>
+                <div class="info-value">357 000 км²</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Плотность населения</div>
+                <div class="info-value">232 чел/км²</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">ВВП</div>
+                <div class="info-value">$4.4 трлн</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Язык</div>
+                <div class="info-value">Немецкий</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Валюта</div>
+                <div class="info-value">Евро (€)</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Континент</div>
+                <div class="info-value">Европа</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Форма правления</div>
+                <div class="info-value">Федеративная республика</div>
+            </div>
+        </div>
+
+        <div class="description">
+            <h3 style="margin-bottom: 15px; color: #333;">О стране</h3>
+            Германия — крупнейшая экономика Европы, расположенная в Центральной Европе. 
+            Страна известна своим высоким уровнем жизни, передовыми технологиями и богатой культурной историей. 
+            Германия является родиной многих великих учёных, философов, композиторов и писателей. 
+            Столица Берлин — один из самых динамичных городов Европы, известный Бранденбургскими воротами и Берлинской стеной.
+        </div>
+    </div>
+</body>
+</html>
