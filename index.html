@@ -51,18 +51,21 @@
             gap: 30px;
         }
 
-        .country-card {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            text-decoration: none;
-            color: #333;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            cursor: pointer;
-            display: block;
-            text-align: center;
-        }
+     .country-card {
+    background: rgba(255, 255, 255, 0.5); /* 50% прозрачности */
+    backdrop-filter: blur(8px);           /* размытие фона за карточкой */
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3); /* лёгкая рамка */
+    border-radius: 20px;
+    padding: 30px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: block;
+    text-align: center;
+}
 
         .country-card:hover {
             transform: translateY(-10px);
