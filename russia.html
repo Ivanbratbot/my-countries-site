@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-    <title>Россия - Информация о стране</title>
+    <title>🇷🇺 Россия - Информация о стране</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇷🇺</text></svg>">
     <style>
         * {
             margin: 0;
@@ -13,7 +13,6 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* Фон: лёгкий градиент + фото Кремля из папки */
             background:
                 linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%),
                 url('kremlin.jpg');
@@ -28,8 +27,8 @@
         .container {
             max-width: 900px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.35); /* 65% прозрачности */
-            backdrop-filter: blur(8px);            /* размытие, чтобы текст читался */
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 30px;
@@ -50,20 +49,49 @@
         }
         .back-link:hover { background: #5568d3; }
 
-        .header { text-align: center; margin-bottom: 40px; }
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+        }
+
+        .symbols {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
 
         .flag {
             width: 150px;
             height: 150px;
             border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 20px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             border: 5px solid white;
         }
 
-        h1 { font-size: 48px; color: #222; margin-bottom: 10px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
-        .subtitle { font-size: 20px; color: #444; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+        .coat-of-arms {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            padding: 10px;
+        }
+
+        h1 { 
+            font-size: 48px; 
+            color: #222; 
+            margin-bottom: 10px; 
+            text-shadow: 0 1px 3px rgba(255,255,255,0.6); 
+        }
+        .subtitle { 
+            font-size: 20px; 
+            color: #444; 
+            text-shadow: 0 1px 3px rgba(255,255,255,0.6); 
+        }
 
         .info-grid {
             display: grid;
@@ -80,8 +108,49 @@
         }
         .info-card:hover { transform: scale(1.05); }
 
-        .info-label { font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-        .info-value { font-size: 24px; font-weight: bold; color: #333; }
+        .info-label { 
+            font-size: 14px; 
+            color: #666; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            margin-bottom: 8px; 
+        }
+        .info-value { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #333; 
+        }
+
+        /* Стили для аудиоплеера */
+        .anthem-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(248, 249, 250, 0.7);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .anthem-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .anthem-player {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 30px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
 
         .description {
             margin-top: 40px;
@@ -99,27 +168,82 @@
         <a href="index.html" class="back-link">← Назад к списку стран</a>
 
         <div class="header">
-            <img src="https://flagcdn.com/w320/ru.png" alt="Флаг России" class="flag">
+            <!-- Флаг и герб рядом -->
+            <div class="symbols">
+                <img src="https://flagcdn.com/w320/ru.png" alt="Флаг России" class="flag">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Coat_of_Arms_of_the_Russian_Federation.svg/400px-Coat_of_Arms_of_the_Russian_Federation.svg.png" alt="Герб России" class="coat-of-arms">
+            </div>
             <h1>Россия</h1>
             <p class="subtitle">Российская Федерация</p>
         </div>
 
         <div class="info-grid">
-            <div class="info-card"><div class="info-label">Столица</div><div class="info-value">Москва</div></div>
-            <div class="info-card"><div class="info-label">Население</div><div class="info-value">146 млн</div></div>
-            <div class="info-card"><div class="info-label">Площадь</div><div class="info-value">17.1 млн км²</div></div>
-            <div class="info-card"><div class="info-label">Плотность населения</div><div class="info-value">8.5 чел/км²</div></div>
-            <div class="info-card"><div class="info-label">ВВП</div><div class="info-value">$1.78 трлн</div></div>
-            <div class="info-card"><div class="info-label">Язык</div><div class="info-value">Русский</div></div>
-            <div class="info-card"><div class="info-label">Валюта</div><div class="info-value">Рубль (₽)</div></div>
-            <div class="info-card"><div class="info-label">Континент</div><div class="info-value">Евразия</div></div>
-            <div class="info-card"><div class="info-label">Форма правления</div><div class="info-value">Федеративная республика</div></div>
+            <div class="info-card">
+                <div class="info-label">Столица</div>
+                <div class="info-value">Москва</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Население</div>
+                <div class="info-value">146 млн</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Площадь</div>
+                <div class="info-value">17.1 млн км²</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Плотность населения</div>
+                <div class="info-value">8.5 чел/км²</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">ВВП</div>
+                <div class="info-value">$1.78 трлн</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Язык</div>
+                <div class="info-value">Русский</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Валюта</div>
+                <div class="info-value">Рубль (₽)</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Континент</div>
+                <div class="info-value">Евразия</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Форма правления</div>
+                <div class="info-value">Федеративная республика</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-label">Президент</div>
+                <div class="info-value">Владимир Путин</div>
+            </div>
+        </div>
+
+        <!-- Аудиоплеер с гимном -->
+        <div class="anthem-section">
+            <h3>🎵 Гимн России</h3>
+            <div class="anthem-player">
+                <audio controls>
+                    <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Anthem_of_Russia_%28instrumental%2C_2000%29.ogg/Anthem_of_Russia_%28instrumental%2C_2000%29.ogg.mp3" type="audio/mpeg">
+                    Ваш браузер не поддерживает аудио элемент.
+                </audio>
+            </div>
         </div>
 
         <div class="description">
             <h3 style="margin-bottom: 15px; color: #333;">О стране</h3>
-            Россия — крупнейшая страна мира по площади территории, расположенная в Восточной Европе и Северной Азии.
-            Страна богата природными ресурсами, имеет разнообразный климат и уникальную культуру.
+            Россия — крупнейшая страна мира по площади территории, расположенная в Восточной Европе и Северной Азии. 
+            Страна богата природными ресурсами, имеет разнообразный климат и уникальную культуру. 
             Столица Москва — один из крупнейших городов мира с богатой историей.
         </div>
     </div>
