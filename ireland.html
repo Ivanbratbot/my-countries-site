@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ирландия - Информация о стране</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%), url('ireland.jpg'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat; min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 30px; padding: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+        .back-link { display: inline-block; margin-bottom: 30px; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 20px; font-weight: bold; transition: background 0.3s; }
+        .back-link:hover { background: #5568d3; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .flag { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); border: 5px solid white; }
+        h1 { font-size: 48px; color: #222; margin-bottom: 10px; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+        .subtitle { font-size: 20px; color: #444; text-shadow: 0 1px 3px rgba(255,255,255,0.6); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px; }
+        .info-card { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 25px; border-radius: 15px; transition: transform 0.3s; }
+        .info-card:hover { transform: scale(1.05); }
+        .info-label { font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .info-value { font-size: 24px; font-weight: bold; color: #333; }
+        .description { margin-top: 40px; padding: 30px; background: rgba(248, 249, 250, 0.7); border-radius: 15px; line-height: 1.8; color: #444; font-size: 16px; }
+        @media screen and (max-width: 768px) { body { padding: 20px 10px; } .container { padding: 30px 20px; border-radius: 20px; } h1 { font-size: 36px; } .flag { width: 120px; height: 120px; } .info-grid { grid-template-columns: 1fr; } }
+        @media screen and (max-width: 480px) { h1 { font-size: 28px; } .flag { width: 100px; height: 100px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад к списку стран</a>
+        <div class="header">
+            <img src="https://flagcdn.com/w320/ie.png" alt="Флаг Ирландии" class="flag">
+            <h1>Ирландия</h1>
+            <p class="subtitle">Республика Ирландия</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card"><div class="info-label">Столица</div><div class="info-value">Дублин</div></div>
+            <div class="info-card"><div class="info-label">Население</div><div class="info-value">5.1 млн</div></div>
+            <div class="info-card"><div class="info-label">Площадь</div><div class="info-value">70.3 тыс. км²</div></div>
+            <div class="info-card"><div class="info-label">Плотность населения</div><div class="info-value">73 чел/км²</div></div>
+            <div class="info-card"><div class="info-label">ВВП</div><div class="info-value">$550 млрд</div></div>
+            <div class="info-card"><div class="info-label">Язык</div><div class="info-value">Ирландский, Английский</div></div>
+            <div class="info-card"><div class="info-label">Валюта</div><div class="info-value">Евро (€)</div></div>
+            <div class="info-card"><div class="info-label">Континент</div><div class="info-value">Европа</div></div>
+            <div class="info-card"><div class="info-label">Форма правления</div><div class="info-value">Парламентская республика</div></div>
+            <div class="info-card">
+                <div class="info-label">Премьер-министр</div>
+                <div class="info-value">Саймон Харрис</div>
+                <div class="info-label" style="margin-top: 15px;">Президент</div>
+                <div class="info-value">Майкл Хиггинс</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="map.html?country=ie" target="_blank" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 25px; font-size: 16px; font-weight: bold; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);">🗺️ Посмотреть на карте</a>
+        </div>
+        <div class="description">
+            <h3 style="margin-bottom: 15px; color: #333;">О стране</h3>
+            Ирландия — островное государство в Северо-Западной Европе, известное как «Изумрудный остров» благодаря своим зелёным ландшафтам. Страна славится богатой кельтской культурой, традиционной музыкой, танцами (риверданс) и литературой (Джеймс Джойс, Оскар Уайльд, Сэмюэл Беккет). Ирландия — один из крупнейших экспортёров программного обеспечения в Европе. Столица Дублин известна своей историей пивоварения (Guinness) и дружелюбной атмосферой.
+        </div>
+    </div>
+</body>
+</html>
