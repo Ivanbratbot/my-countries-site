@@ -12,11 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
     
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -31,10 +27,7 @@
             padding: 40px 20px;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1200px; margin: 0 auto; }
 
         h1 {
             text-align: center;
@@ -75,10 +68,7 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.25);
         }
 
-        #world-map {
-            width: 100%;
-            height: 600px;
-        }
+        #world-map { width: 100%; height: 600px; }
 
         .info-box {
             margin-top: 20px;
@@ -90,44 +80,18 @@
             font-size: 16px;
         }
 
-        /* Адаптивность для мобильных устройств */
         @media screen and (max-width: 768px) {
-            body {
-                padding: 20px 10px;
-            }
-
-            h1 {
-                font-size: 32px;
-            }
-
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .map-container {
-                padding: 20px;
-                border-radius: 20px;
-            }
-
-            #world-map {
-                height: 400px;
-            }
-
-            .info-box {
-                padding: 15px;
-                font-size: 14px;
-            }
+            body { padding: 20px 10px; }
+            h1 { font-size: 32px; }
+            .subtitle { font-size: 16px; }
+            .map-container { padding: 20px; border-radius: 20px; }
+            #world-map { height: 400px; }
+            .info-box { padding: 15px; font-size: 14px; }
         }
 
-        /* Для очень маленьких экранов */
         @media screen and (max-width: 480px) {
-            h1 {
-                font-size: 24px;
-            }
-
-            #world-map {
-                height: 300px;
-            }
+            h1 { font-size: 24px; }
+            #world-map { height: 300px; }
         }
     </style>
 </head>
@@ -147,7 +111,7 @@
     </div>
 
     <script>
-        // Переводы названий стран на русский
+        // Переводы названий стран на русский (без дубликатов!)
         const countryNamesRu = {
             'RU': 'Россия', 'US': 'США', 'CN': 'Китай', 'DE': 'Германия',
             'JP': 'Япония', 'FR': 'Франция', 'CA': 'Канада', 'BR': 'Бразилия',
@@ -161,31 +125,28 @@
             'GB': 'Великобритания', 'IT': 'Италия', 'ES': 'Испания',
             'MX': 'Мексика', 'ID': 'Индонезия', 'TR': 'Турция',
             'IR': 'Иран', 'TH': 'Таиланд',
-            'NL': 'Нидерланды', 'BE': 'Бельгия', 'CH': 'Швейцария',
-            'AT': 'Австрия', 'PT': 'Португалия', 'GR': 'Греция',
-            'CZ': 'Чехия', 'HU': 'Венгрия', 'BY': 'Беларусь',
-            'EG': 'Египет', 'ZA': 'ЮАР', 'NG': 'Нигерия',
-            'KE': 'Кения', 'SA': 'Саудовская Аравия', 'AE': 'ОАЭ',
-            'IL': 'Израиль', 'KR': 'Южная Корея', 'VN': 'Вьетнам',
-            'PH': 'Филиппины', 'MY': 'Малайзия', 'SG': 'Сингапур',
-            'NZ': 'Новая Зеландия', 'CL': 'Чили', 'PE': 'Перу',
-            'CO': 'Колумбия', 'VE': 'Венесуэла', 'CU': 'Куба',
-            'PK': 'Пакистан', 'BD': 'Бангладеш', 'AF': 'Афганистан',
-            'IQ': 'Ирак', 'SY': 'Сирия', 'LY': 'Ливия',
-            'DZ': 'Алжир', 'MA': 'Марокко', 'ET': 'Эфиопия',
-            'TZ': 'Танзания', 'CD': 'ДР Конго', 'MN': 'Монголия',
-            'MM': 'Мьянма', 'LA': 'Лаос', 'KH': 'Камбоджа',
-            'NP': 'Непал', 'LK': 'Шри-Ланка', 'IS': 'Исландия',
-            'IE': 'Ирландия', 'LU': 'Люксембург', 'MT': 'Мальта',
-            'CY': 'Кипр', 'RS': 'Сербия', 'AL': 'Албания',
-            'MK': 'Северная Македония', 'ME': 'Черногория',
-            'BA': 'Босния и Герцеговина', 'MD': 'Молдова',
-            'GE': 'Грузия', 'AM': 'Армения', 'AZ': 'Азербайджан',
-            'UZ': 'Узбекистан', 'TM': 'Туркменистан',
-            'KG': 'Кыргызстан', 'TJ': 'Таджикистан'
+            'CH': 'Швейцария', 'AT': 'Австрия', 'PT': 'Португалия',
+            'GR': 'Греция', 'EG': 'Египет', 'ZA': 'ЮАР',
+            'NG': 'Нигерия', 'KE': 'Кения', 'SA': 'Саудовская Аравия',
+            'AE': 'ОАЭ', 'IL': 'Израиль', 'KR': 'Южная Корея',
+            'VN': 'Вьетнам', 'PH': 'Филиппины', 'MY': 'Малайзия',
+            'SG': 'Сингапур', 'NZ': 'Новая Зеландия', 'CL': 'Чили',
+            'PE': 'Перу', 'CO': 'Колумбия', 'VE': 'Венесуэла',
+            'CU': 'Куба', 'PK': 'Пакистан', 'BD': 'Бангладеш',
+            'AF': 'Афганистан', 'IQ': 'Ирак', 'SY': 'Сирия',
+            'LY': 'Ливия', 'DZ': 'Алжир', 'MA': 'Марокко',
+            'ET': 'Эфиопия', 'TZ': 'Танзания', 'CD': 'ДР Конго',
+            'MN': 'Монголия', 'MM': 'Мьянма', 'LA': 'Лаос',
+            'KH': 'Камбоджа', 'NP': 'Непал', 'LK': 'Шри-Ланка',
+            'IS': 'Исландия', 'IE': 'Ирландия', 'LU': 'Люксембург',
+            'MT': 'Мальта', 'CY': 'Кипр', 'RS': 'Сербия',
+            'AL': 'Албания', 'MK': 'Северная Македония', 'ME': 'Черногория',
+            'BA': 'Босния и Герцеговина', 'GE': 'Грузия',
+            'AM': 'Армения', 'AZ': 'Азербайджан', 'UZ': 'Узбекистан',
+            'TM': 'Туркменистан', 'KG': 'Кыргызстан', 'TJ': 'Таджикистан'
         };
 
-        // Ссылки на страницы стран (30 стран)
+        // Ссылки на страницы стран (30 стран, без дубликатов!)
         const countryPages = {
             'RU': 'russia.html',
             'US': 'usa.html',
@@ -219,68 +180,71 @@
             'BE': 'belgium.html'
         };
 
-        // Получаем параметр country из URL и переводим в верхний регистр
-        const urlParams = new URLSearchParams(window.location.search);
-        const selectedCountry = urlParams.get('country');
-        const countryCode = selectedCountry ? selectedCountry.toUpperCase() : null;
+        // Проверяем, что библиотека загрузилась
+        if (typeof jsVectorMap === 'undefined') {
+            document.getElementById('info-box').innerHTML = '⚠️ Не удалось загрузить карту. Проверь интернет-соединение и обнови страницу.';
+        } else {
+            // Получаем параметр country из URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedCountry = urlParams.get('country');
+            const countryCode = selectedCountry ? selectedCountry.toUpperCase() : null;
 
-        // Инициализация карты
-        const map = new jsVectorMap({
-            selector: '#world-map',
-            map: 'world',
-            
-            // Выделяем страну сразу при создании карты
-            selectedRegions: countryCode ? [countryCode] : [],
-            
-            regionStyle: {
-                initial: {
-                    fill: '#e0e0e0',
-                    stroke: '#fff',
-                    strokeWidth: 1,
-                    fillOpacity: 1
-                },
-                hover: {
-                    fill: '#667eea',
-                    cursor: 'pointer'
-                },
-                selected: {
-                    fill: '#764ba2'
-                }
-            },
-
-            onRegionTooltipShow: function(event, tooltip, code) {
-                const russianName = countryNamesRu[code] || code;
-                if (countryPages[code]) {
-                    tooltip.text(russianName + ' (нажми, чтобы открыть)', true);
-                } else {
-                    tooltip.text(russianName, true);
-                }
-            },
-
-            onRegionClick: function(event, code) {
-                const infoBox = document.getElementById('info-box');
-                const russianName = countryNamesRu[code] || code;
+            // Инициализация карты
+            const map = new jsVectorMap({
+                selector: '#world-map',
+                map: 'world',
+                selectedRegions: countryCode ? [countryCode] : [],
                 
-                if (countryPages[code]) {
-                    infoBox.innerHTML = `🌍 Открываем страницу: <b>${russianName}</b>...`;
-                    setTimeout(() => {
-                        window.open(countryPages[code], '_blank');
-                    }, 300);
-                } else {
-                    infoBox.innerHTML = `⚠️ Информация о стране "<b>${russianName}</b>" пока не добавлена. Скоро появится!`;
-                }
-            }
-        });
+                regionStyle: {
+                    initial: {
+                        fill: '#e0e0e0',
+                        stroke: '#fff',
+                        strokeWidth: 1,
+                        fillOpacity: 1
+                    },
+                    hover: {
+                        fill: '#667eea',
+                        cursor: 'pointer'
+                    },
+                    selected: {
+                        fill: '#764ba2'
+                    }
+                },
 
-        // Обновляем текст в info-box, если страна была выделена через URL
-        if (countryCode) {
-            const russianName = countryNamesRu[countryCode] || countryCode;
-            const infoBox = document.getElementById('info-box');
-            
-            if (countryPages[countryCode]) {
-                infoBox.innerHTML = `🌍 Выделена страна: <b>${russianName}</b>. Нажми на неё, чтобы открыть страницу.`;
-            } else {
-                infoBox.innerHTML = `📍 Выделена страна: <b>${russianName}</b>. Информация о ней пока не добавлена.`;
+                onRegionTooltipShow: function(event, tooltip, code) {
+                    const russianName = countryNamesRu[code] || code;
+                    if (countryPages[code]) {
+                        tooltip.text(russianName + ' (нажми, чтобы открыть)', true);
+                    } else {
+                        tooltip.text(russianName, true);
+                    }
+                },
+
+                onRegionClick: function(event, code) {
+                    const infoBox = document.getElementById('info-box');
+                    const russianName = countryNamesRu[code] || code;
+                    
+                    if (countryPages[code]) {
+                        infoBox.innerHTML = `🌍 Открываем страницу: <b>${russianName}</b>...`;
+                        setTimeout(() => {
+                            window.open(countryPages[code], '_blank');
+                        }, 300);
+                    } else {
+                        infoBox.innerHTML = `⚠️ Информация о стране "<b>${russianName}</b>" пока не добавлена. Скоро появится!`;
+                    }
+                }
+            });
+
+            // Если страна была выделена через URL
+            if (countryCode) {
+                const russianName = countryNamesRu[countryCode] || countryCode;
+                const infoBox = document.getElementById('info-box');
+                
+                if (countryPages[countryCode]) {
+                    infoBox.innerHTML = `🌍 Выделена страна: <b>${russianName}</b>. Нажми на неё, чтобы открыть страницу.`;
+                } else {
+                    infoBox.innerHTML = `📍 Выделена страна: <b>${russianName}</b>. Информация о ней пока не добавлена.`;
+                }
             }
         }
     </script>
