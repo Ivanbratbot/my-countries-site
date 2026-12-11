@@ -143,14 +143,18 @@
         'IN': 'india.html', 'KZ': 'kazakhstan.html', 'AR': 'argentina.html'
     };
 
-    // Получаем параметр country из URL
+    // Получаем параметр country из URL и переводим в верхний регистр
     const urlParams = new URLSearchParams(window.location.search);
     const selectedCountry = urlParams.get('country');
+    const countryCode = selectedCountry ? selectedCountry.toUpperCase() : null;
 
     // Инициализация карты
     const map = new jsVectorMap({
         selector: '#world-map',
         map: 'world',
+        
+        // ГЛАВНОЕ ИСПРАВЛЕНИЕ: выделяем страну сразу при создании карты
+        selectedRegions: countryCode ? [countryCode] : [],
         
         regionStyle: {
             initial: {
@@ -164,7 +168,7 @@
                 cursor: 'pointer'
             },
             selected: {
-                fill: '#764ba2'
+                fill: '#764ba2' // Фиолетовый цвет для выделенной страны
             }
         },
 
@@ -192,16 +196,11 @@
         }
     });
 
-    // Если в URL есть параметр country - выделяем эту страну
-    if (selectedCountry) {
-        const countryCode = selectedCountry.toUpperCase();
+    // Обновляем текст в info-box, если страна была выделена
+    if (countryCode) {
         const russianName = countryNamesRu[countryCode] || countryCode;
-        
-        // Выделяем страну на карте
-        map.setSelectedRegions([countryCode]);
-        
-        // Показываем информацию в info-box
         const infoBox = document.getElementById('info-box');
+        
         if (countryPages[countryCode]) {
             infoBox.innerHTML = `🌍 Выделена страна: <b>${russianName}</b>. Нажми на неё, чтобы открыть страницу.`;
         } else {
