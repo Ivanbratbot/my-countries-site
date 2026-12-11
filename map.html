@@ -88,6 +88,45 @@
             color: #333;
             font-size: 16px;
         }
+        /* Адаптивность для мобильных устройств */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .map-container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    #world-map {
+        height: 400px; /* Уменьшаем высоту карты */
+    }
+
+    .info-box {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    #world-map {
+        height: 300px;
+    }
+}
     </style>
 </head>
 <body>
