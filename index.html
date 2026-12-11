@@ -172,6 +172,87 @@
             color: #666;
             font-size: 14px;
         }
+        /* Адаптивность для мобильных устройств */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    /* Фильтры в одну колонку */
+    .filters {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .filter-group {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    /* Поиск на всю ширину */
+    .search-container {
+        justify-content: center;
+    }
+
+    .search-input {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .search-input:focus {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Карточки стран */
+    .countries-grid {
+        grid-template-columns: 1fr; /* Одна карточка в ряд */
+        gap: 20px;
+    }
+
+    .country-card {
+        padding: 20px;
+    }
+
+    .flag {
+        width: 120px;
+        height: 80px;
+    }
+
+    .country-name {
+        font-size: 20px;
+    }
+}
+
+/* Для очень маленьких экранов (телефоны) */
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .filter-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .country-card {
+        padding: 15px;
+    }
+}
     </style>
 </head>
 <body>
