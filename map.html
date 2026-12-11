@@ -104,20 +104,120 @@
     </div>
 
     <script>
-        // Ссылки на страницы стран (коды стран ISO 3166-1 alpha-2)
+        // Переводы названий стран на русский
+        const countryNamesRu = {
+            'RU': 'Россия',
+            'US': 'США',
+            'CN': 'Китай',
+            'DE': 'Германия',
+            'JP': 'Япония',
+            'FR': 'Франция',
+            'CA': 'Канада',
+            'BR': 'Бразилия',
+            'AU': 'Австралия',
+            'IN': 'Индия',
+            'KZ': 'Казахстан',
+            'AR': 'Аргентина',
+            'GB': 'Великобритания',
+            'IT': 'Италия',
+            'ES': 'Испания',
+            'MX': 'Мексика',
+            'ID': 'Индонезия',
+            'TR': 'Турция',
+            'IR': 'Иран',
+            'TH': 'Таиланд',
+            'UA': 'Украина',
+            'PL': 'Польша',
+            'NL': 'Нидерланды',
+            'BE': 'Бельгия',
+            'CH': 'Швейцария',
+            'AT': 'Австрия',
+            'SE': 'Швеция',
+            'NO': 'Норвегия',
+            'FI': 'Финляндия',
+            'DK': 'Дания',
+            'PT': 'Португалия',
+            'GR': 'Греция',
+            'CZ': 'Чехия',
+            'RO': 'Румыния',
+            'HU': 'Венгрия',
+            'BY': 'Беларусь',
+            'EG': 'Египет',
+            'ZA': 'ЮАР',
+            'NG': 'Нигерия',
+            'KE': 'Кения',
+            'SA': 'Саудовская Аравия',
+            'AE': 'ОАЭ',
+            'IL': 'Израиль',
+            'KR': 'Южная Корея',
+            'VN': 'Вьетнам',
+            'PH': 'Филиппины',
+            'MY': 'Малайзия',
+            'SG': 'Сингапур',
+            'NZ': 'Новая Зеландия',
+            'CL': 'Чили',
+            'PE': 'Перу',
+            'CO': 'Колумбия',
+            'VE': 'Венесуэла',
+            'CU': 'Куба',
+            'PK': 'Пакистан',
+            'BD': 'Бангладеш',
+            'AF': 'Афганистан',
+            'IQ': 'Ирак',
+            'SY': 'Сирия',
+            'LY': 'Ливия',
+            'DZ': 'Алжир',
+            'MA': 'Марокко',
+            'ET': 'Эфиопия',
+            'TZ': 'Танзания',
+            'CD': 'ДР Конго',
+            'MN': 'Монголия',
+            'MM': 'Мьянма',
+            'LA': 'Лаос',
+            'KH': 'Камбоджа',
+            'NP': 'Непал',
+            'LK': 'Шри-Ланка',
+            'IS': 'Исландия',
+            'IE': 'Ирландия',
+            'LU': 'Люксембург',
+            'MT': 'Мальта',
+            'CY': 'Кипр',
+            'EE': 'Эстония',
+            'LV': 'Латвия',
+            'LT': 'Литва',
+            'SK': 'Словакия',
+            'SI': 'Словения',
+            'HR': 'Хорватия',
+            'BA': 'Босния и Герцеговина',
+            'RS': 'Сербия',
+            'ME': 'Черногория',
+            'MK': 'Северная Македония',
+            'AL': 'Албания',
+            'BG': 'Болгария',
+            'MD': 'Молдова',
+            'GE': 'Грузия',
+            'AM': 'Армения',
+            'AZ': 'Азербайджан',
+            'UZ': 'Узбекистан',
+            'TM': 'Туркменистан',
+            'KG': 'Кыргызстан',
+            'TJ': 'Таджикистан'
+        };
+
+        // Ссылки на страницы стран
         const countryPages = {
-            'ru': 'russia.html',
-            'us': 'usa.html',
-            'cn': 'china.html',
-            'de': 'germany.html',
-            'jp': 'japan.html',
-            'fr': 'france.html',
-            'ca': 'canada.html',
-            'br': 'brazil.html',
-            'au': 'australia.html',
-            'in': 'india.html',
-            'kz': 'kazakhstan.html',
-            'ar': 'argentina.html'
+            'RU': 'russia.html',
+            'US': 'usa.html',
+            'CN': 'china.html',
+            'DE': 'germany.html',
+            'JP': 'japan.html',
+            'FR': 'france.html',
+            'CA': 'canada.html',
+            'BR': 'brazil.html',
+            'AU': 'australia.html',
+            'IN': 'india.html',
+            'KZ': 'kazakhstan.html',
+            'AR': 'argentina.html'
         };
 
         // Инициализация карты
@@ -125,7 +225,6 @@
             selector: '#world-map',
             map: 'world',
             
-            // Настройка внешнего вида
             regionStyle: {
                 initial: {
                     fill: '#e0e0e0',
@@ -142,28 +241,26 @@
                 }
             },
 
-            // Подсказка при наведении
             onRegionTooltipShow: function(event, tooltip, code) {
-                const countryName = tooltip.text();
+                const russianName = countryNamesRu[code] || code;
                 if (countryPages[code]) {
-                    tooltip.text(countryName + ' (нажми, чтобы открыть)', true);
+                    tooltip.text(russianName + ' (нажми, чтобы открыть)', true);
+                } else {
+                    tooltip.text(russianName, true);
                 }
             },
 
-            // Обработка клика по стране
             onRegionClick: function(event, code) {
                 const infoBox = document.getElementById('info-box');
+                const russianName = countryNamesRu[code] || code;
                 
                 if (countryPages[code]) {
-                    // Если страница есть - открываем её
-                    infoBox.innerHTML = `🌍 Открываем страницу страны...`;
+                    infoBox.innerHTML = `🌍 Открываем страницу: ${russianName}...`;
                     setTimeout(() => {
                         window.open(countryPages[code], '_blank');
                     }, 300);
                 } else {
-                    // Если страницы нет - показываем сообщение
-                    const countryName = event.target.getAttribute('data-name') || code;
-                    infoBox.innerHTML = `⚠️ Информация о стране "${countryName}" пока не добавлена. Скоро появится!`;
+                    infoBox.innerHTML = `⚠️ Информация о стране "${russianName}" пока не добавлена. Скоро появится!`;
                 }
             }
         });
