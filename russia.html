@@ -113,6 +113,70 @@
             color: #444;
             font-size: 16px;
         }
+        /* Адаптивность для мобильных устройств */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .back-link {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .flag {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Карточки информации в одну колонку */
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .info-value {
+        font-size: 20px;
+    }
+
+    .description {
+        padding: 20px;
+        font-size: 14px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .flag {
+        width: 100px;
+        height: 100px;
+    }
+
+    .info-value {
+        font-size: 18px;
+    }
+}
     </style>
 </head>
 <body>
