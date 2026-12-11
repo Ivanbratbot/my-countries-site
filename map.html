@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🗺️ Интерактивная карта мира</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    
+    <!-- Подключаем библиотеку карт -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%),
+                        url('world-map.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.95);
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .back-link:hover { background: #5568d3; }
+
+        .map-container {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        #world-map {
+            width: 100%;
+            height: 600px;
+        }
+
+        .info-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            text-align: center;
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Назад к списку стран</a>
+        
+        <h1>🗺️ Интерактивная карта мира</h1>
+        <p class="subtitle">Нажми на страну, чтобы узнать о ней больше</p>
+
+        <div class="map-container">
+            <div id="world-map"></div>
+            <div class="info-box" id="info-box">
+                💡 Наведи курсор на страну, чтобы увидеть её название. Нажми, чтобы открыть информацию.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ссылки на страницы стран (коды стран ISO 3166-1 alpha-2)
+        const countryPages = {
+            'ru': 'russia.html',
+            'us': 'usa.html',
+            'cn': 'china.html',
+            'de': 'germany.html',
+            'jp': 'japan.html',
+            'fr': 'france.html',
+            'ca': 'canada.html',
+            'br': 'brazil.html',
+            'au': 'australia.html',
+            'in': 'india.html',
+            'kz': 'kazakhstan.html',
+            'ar': 'argentina.html'
+        };
+
+        // Инициализация карты
+        const map = new jsVectorMap({
+            selector: '#world-map',
+            map: 'world',
+            
+            // Настройка внешнего вида
+            regionStyle: {
+                initial: {
+                    fill: '#e0e0e0',
+                    stroke: '#fff',
+                    strokeWidth: 1,
+                    fillOpacity: 1
+                },
+                hover: {
+                    fill: '#667eea',
+                    cursor: 'pointer'
+                },
+                selected: {
+                    fill: '#764ba2'
+                }
+            },
+
+            // Подсказка при наведении
+            onRegionTooltipShow: function(event, tooltip, code) {
+                const countryName = tooltip.text();
+                if (countryPages[code]) {
+                    tooltip.text(countryName + ' (нажми, чтобы открыть)', true);
+                }
+            },
+
+            // Обработка клика по стране
+            onRegionClick: function(event, code) {
+                const infoBox = document.getElementById('info-box');
+                
+                if (countryPages[code]) {
+                    // Если страница есть - открываем её
+                    infoBox.innerHTML = `🌍 Открываем страницу страны...`;
+                    setTimeout(() => {
+                        window.open(countryPages[code], '_blank');
+                    }, 300);
+                } else {
+                    // Если страницы нет - показываем сообщение
+                    const countryName = event.target.getAttribute('data-name') || code;
+                    infoBox.innerHTML = `⚠️ Информация о стране "${countryName}" пока не добавлена. Скоро появится!`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
