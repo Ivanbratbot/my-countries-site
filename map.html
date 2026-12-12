@@ -111,100 +111,100 @@
     </div>
 
     <script>
-        // Переводы названий стран на русский (без дубликатов!)
-       const countryNamesRu = {
-    'RU': 'Россия', 'US': 'США', 'CN': 'Китай', 'DE': 'Германия',
-    'JP': 'Япония', 'FR': 'Франция', 'CA': 'Канада', 'BR': 'Бразилия',
-    'AU': 'Австралия', 'IN': 'Индия', 'KZ': 'Казахстан', 'AR': 'Аргентина',
-    'FI': 'Финляндия', 'SE': 'Швеция', 'NO': 'Норвегия',
-    'EE': 'Эстония', 'LV': 'Латвия', 'LT': 'Литва',
-    'BY': 'Беларусь', 'UA': 'Украина', 'RO': 'Румыния',
-    'MD': 'Молдова', 'PL': 'Польша', 'BG': 'Болгария',
-    'SK': 'Словакия', 'CZ': 'Чехия', 'HU': 'Венгрия',
-    'DK': 'Дания', 'NL': 'Нидерланды', 'BE': 'Бельгия',
-    'GB': 'Великобритания', 'IS': 'Исландия', 'IE': 'Ирландия',
-    'PT': 'Португалия', 'ES': 'Испания', 'IT': 'Италия',
-    'CH': 'Швейцария', 'AT': 'Австрия', 'RS': 'Сербия',
-    'GR': 'Греция', 'AL': 'Албания', 'MK': 'Северная Македония',
-    'BA': 'Босния и Герцеговина', 'ME': 'Черногория', 'TR': 'Турция',
-    'GE': 'Грузия', 'AM': 'Армения', 'AZ': 'Азербайджан',
-    'UZ': 'Узбекистан', 'TM': 'Туркменистан', 'TJ': 'Таджикистан',
-    'KG': 'Кыргызстан', 'AF': 'Афганистан', 'PK': 'Пакистан',
-    'NP': 'Непал', 'BD': 'Бангладеш', 'MN': 'Монголия',
-    'IR': 'Иран', 'IQ': 'Ирак', 'SY': 'Сирия',
-    'IL': 'Израиль', 'SA': 'Саудовская Аравия', 'AE': 'ОАЭ',
-    'MM': 'Мьянма', 'TH': 'Таиланд', 'LA': 'Лаос',
-    'VN': 'Вьетнам', 'KH': 'Камбоджа', 'LK': 'Шри-Ланка',
-    'MY': 'Малайзия', 'ID': 'Индонезия', 'PH': 'Филиппины',
-    'NZ': 'Новая Зеландия', 'EG': 'Египет', 'LY': 'Ливия',
-    'KP': 'Северная Корея', 'KR': 'Южная Корея', 'CY': 'Кипр',
-    'DZ': 'Алжир', 'ET': 'Эфиопия', 'KE': 'Кения',
-    'ZA': 'ЮАР', 'TZ': 'Танзания', 'CD': 'ДР Конго',
-    'MA': 'Марокко', 'NG': 'Нигерия', 'CL': 'Чили',
-    'SI': 'Словения', 'HR': 'Хорватия', 'TN': 'Тунис',
-    'EH': 'Западная Сахара', 'MR': 'Мавритания', 'ML': 'Мали',
-    'YE': 'Йемен', 'OM': 'Оман', 'QA': 'Катар',
-    'KW': 'Кувейт', 'JO': 'Иордания', 'PS': 'Палестина',
-    'LB': 'Ливан', 'NE': 'Нигер', 'TD': 'Чад',
-    'SD': 'Судан', 'ER': 'Эритрея', 'SN': 'Сенегал',
-    'GW': 'Гвинея-Бисау', 'GN': 'Гвинея', 'SL': 'Сьерра-Леоне',
-    'GM': 'Гамбия', 'LR': 'Либерия', 'CI': 'Кот-д\'Ивуар',
-    'BW': 'Ботсвана', 'NA': 'Намибия', 'ZW': 'Зимбабве',
-    'MZ': 'Мозамбик', 'SZ': 'Эсватини', 'LS': 'Лесото',
-    'AO': 'Ангола', 'ZM': 'Замбия', 'MW': 'Малави',
-    'CG': 'Республика Конго', 'GA': 'Габон', 'GQ': 'Экваториальная Гвинея',
-    'BF': 'Буркина-Фасо', 'GH': 'Гана', 'TG': 'Того',
-    'DJ': 'Джибути', 'SO': 'Сомали',
-    'BJ': 'Бенин', 'CM': 'Камерун', 'CF': 'ЦАР',
-    'UG': 'Уганда', 'SS': 'Южный Судан', 'RW': 'Руанда',
-    'BI': 'Бурунди', 'BT': 'Бутан', 'PG': 'Папуа-Новая Гвинея',
-    'SR': 'Суринам', 'GY': 'Гайана', 'VE': 'Венесуэла',
-    'CO': 'Колумбия', 'EC': 'Эквадор', 'PE': 'Перу',
-    'BO': 'Боливия', 'PY': 'Парагвай', 'UY': 'Уругвай',
-    'MX': 'Мексика', 'GT': 'Гватемала',
-    'CR': 'Коста-Рика', 'PA': 'Панама', 'NI': 'Никарагуа',
-    'SV': 'Сальвадор', 'BZ': 'Белиз', 'CU': 'Куба',
-    'JM': 'Ямайка', 'HT': 'Гаити', 'DO': 'Доминиканская Республика',
-    'PR': 'Пуэрто-Рико', 'BS': 'Багамские Острова',
-    // Новые переводы:
-    'HN': 'Гондурас', 'TW': 'Тайвань', 'SB': 'Соломоновы Острова',
-    'VU': 'Вануату', 'NC': 'Новая Каледония', 'FJ': 'Фиджи', '_1': 'Косово',
-    '_2': 'Сомалиленд',
-};
+        // Переводы названий стран на русский
+        const countryNamesRu = {
+            'RU': 'Россия', 'US': 'США', 'CN': 'Китай', 'DE': 'Германия',
+            'JP': 'Япония', 'FR': 'Франция', 'CA': 'Канада', 'BR': 'Бразилия',
+            'AU': 'Австралия', 'IN': 'Индия', 'KZ': 'Казахстан', 'AR': 'Аргентина',
+            'FI': 'Финляндия', 'SE': 'Швеция', 'NO': 'Норвегия',
+            'EE': 'Эстония', 'LV': 'Латвия', 'LT': 'Литва',
+            'BY': 'Беларусь', 'UA': 'Украина', 'RO': 'Румыния',
+            'MD': 'Молдова', 'PL': 'Польша', 'BG': 'Болгария',
+            'SK': 'Словакия', 'CZ': 'Чехия', 'HU': 'Венгрия',
+            'DK': 'Дания', 'NL': 'Нидерланды', 'BE': 'Бельгия',
+            'GB': 'Великобритания', 'IS': 'Исландия', 'IE': 'Ирландия',
+            'PT': 'Португалия', 'ES': 'Испания', 'IT': 'Италия',
+            'CH': 'Швейцария', 'AT': 'Австрия', 'RS': 'Сербия',
+            'GR': 'Греция', 'AL': 'Албания', 'MK': 'Северная Македония',
+            'BA': 'Босния и Герцеговина', 'ME': 'Черногория', 'TR': 'Турция',
+            'GE': 'Грузия', 'AM': 'Армения', 'AZ': 'Азербайджан',
+            'UZ': 'Узбекистан', 'TM': 'Туркменистан', 'TJ': 'Таджикистан',
+            'KG': 'Кыргызстан', 'AF': 'Афганистан', 'PK': 'Пакистан',
+            'NP': 'Непал', 'BD': 'Бангладеш', 'MN': 'Монголия',
+            'IR': 'Иран', 'IQ': 'Ирак', 'SY': 'Сирия',
+            'IL': 'Израиль', 'SA': 'Саудовская Аравия', 'AE': 'ОАЭ',
+            'MM': 'Мьянма', 'TH': 'Таиланд', 'LA': 'Лаос',
+            'VN': 'Вьетнам', 'KH': 'Камбоджа', 'LK': 'Шри-Ланка',
+            'MY': 'Малайзия', 'ID': 'Индонезия', 'PH': 'Филиппины',
+            'NZ': 'Новая Зеландия', 'EG': 'Египет', 'LY': 'Ливия',
+            'KP': 'Северная Корея', 'KR': 'Южная Корея', 'CY': 'Кипр',
+            'DZ': 'Алжир', 'ET': 'Эфиопия', 'KE': 'Кения',
+            'ZA': 'ЮАР', 'TZ': 'Танзания', 'CD': 'ДР Конго',
+            'MA': 'Марокко', 'NG': 'Нигерия', 'CL': 'Чили',
+            'SI': 'Словения', 'HR': 'Хорватия', 'TN': 'Тунис',
+            'EH': 'Западная Сахара', 'MR': 'Мавритания', 'ML': 'Мали',
+            'YE': 'Йемен', 'OM': 'Оман', 'QA': 'Катар',
+            'KW': 'Кувейт', 'JO': 'Иордания', 'PS': 'Палестина',
+            'LB': 'Ливан', 'NE': 'Нигер', 'TD': 'Чад',
+            'SD': 'Судан', 'ER': 'Эритрея', 'SN': 'Сенегал',
+            'GW': 'Гвинея-Бисау', 'GN': 'Гвинея', 'SL': 'Сьерра-Леоне',
+            'GM': 'Гамбия', 'LR': 'Либерия', 'CI': 'Кот-д\'Ивуар',
+            'BW': 'Ботсвана', 'NA': 'Намибия', 'ZW': 'Зимбабве',
+            'MZ': 'Мозамбик', 'SZ': 'Эсватини', 'LS': 'Лесото',
+            'AO': 'Ангола', 'ZM': 'Замбия', 'MW': 'Малави',
+            'CG': 'Республика Конго', 'GA': 'Габон', 'GQ': 'Экваториальная Гвинея',
+            'BF': 'Буркина-Фасо', 'GH': 'Гана', 'TG': 'Того',
+            'DJ': 'Джибути', 'SO': 'Сомали',
+            'BJ': 'Бенин', 'CM': 'Камерун', 'CF': 'ЦАР',
+            'UG': 'Уганда', 'SS': 'Южный Судан', 'RW': 'Руанда',
+            'BI': 'Бурунди', 'BT': 'Бутан', 'PG': 'Папуа-Новая Гвинея',
+            'SR': 'Суринам', 'GY': 'Гайана', 'VE': 'Венесуэла',
+            'CO': 'Колумбия', 'EC': 'Эквадор', 'PE': 'Перу',
+            'BO': 'Боливия', 'PY': 'Парагвай', 'UY': 'Уругвай',
+            'MX': 'Мексика', 'GT': 'Гватемала',
+            'CR': 'Коста-Рика', 'PA': 'Панама', 'NI': 'Никарагуа',
+            'SV': 'Сальвадор', 'BZ': 'Белиз', 'CU': 'Куба',
+            'JM': 'Ямайка', 'HT': 'Гаити', 'DO': 'Доминиканская Республика',
+            'PR': 'Пуэрто-Рико', 'BS': 'Багамские Острова',
+            'HN': 'Гондурас', 'TW': 'Тайвань', 'SB': 'Соломоновы Острова',
+            'VU': 'Вануату', 'NC': 'Новая Каледония', 'FJ': 'Фиджи',
+            '_1': 'Косово'
+        };
 
-        // Ссылки на страницы стран (30 стран, без дубликатов!)
-       const countryPages = {
-    'RU': 'russia.html', 'US': 'usa.html', 'CN': 'china.html',
-    'DE': 'germany.html', 'JP': 'japan.html', 'FR': 'france.html',
-    'CA': 'canada.html', 'BR': 'brazil.html', 'AU': 'australia.html',
-    'IN': 'india.html', 'KZ': 'kazakhstan.html', 'AR': 'argentina.html',
-    'FI': 'finland.html', 'SE': 'sweden.html', 'NO': 'norway.html',
-    'EE': 'estonia.html', 'LV': 'latvia.html', 'LT': 'lithuania.html',
-    'BY': 'belarus.html', 'UA': 'ukraine.html', 'RO': 'romania.html',
-    'MD': 'moldova.html', 'PL': 'poland.html', 'BG': 'bulgaria.html',
-    'SK': 'slovakia.html', 'CZ': 'czechia.html', 'HU': 'hungary.html',
-    'DK': 'denmark.html', 'NL': 'netherlands.html', 'BE': 'belgium.html',
-    'GB': 'uk.html', 'IS': 'iceland.html', 'IE': 'ireland.html',
-    'PT': 'portugal.html', 'ES': 'spain.html', 'IT': 'italy.html',
-    'CH': 'switzerland.html', 'AT': 'austria.html', 'RS': 'serbia.html',
-    'GR': 'greece.html', 'AL': 'albania.html', 'MK': 'north-macedonia.html',
-    'BA': 'bosnia.html', 'ME': 'montenegro.html', 'TR': 'turkey.html',
-    'GE': 'georgia.html', 'AM': 'armenia.html', 'AZ': 'azerbaijan.html',
-    'UZ': 'uzbekistan.html', 'TM': 'turkmenistan.html', 'TJ': 'tajikistan.html',
-    'KG': 'kyrgyzstan.html', 'AF': 'afghanistan.html', 'PK': 'pakistan.html',
-    'NP': 'nepal.html', 'BD': 'bangladesh.html', 'MN': 'mongolia.html',
-    'IR': 'iran.html', 'IQ': 'iraq.html', 'SY': 'syria.html',
-    'IL': 'israel.html', 'SA': 'saudi-arabia.html', 'AE': 'uae.html',
-    'MM': 'myanmar.html', 'TH': 'thailand.html', 'LA': 'laos.html',
-    'VN': 'vietnam.html', 'KH': 'cambodia.html', 'LK': 'sri-lanka.html',
-    'MY': 'malaysia.html', 'ID': 'indonesia.html', 'PH': 'philippines.html',
-    'NZ': 'new-zealand.html', 'EG': 'egypt.html', 'LY': 'libya.html',
-    'KP': 'north-korea.html', 'KR': 'south-korea.html', 'CY': 'cyprus.html',
-    'DZ': 'algeria.html', 'ET': 'ethiopia.html', 'KE': 'kenya.html',
-    'ZA': 'south-africa.html', 'TZ': 'tanzania.html', 'CD': 'dr-congo.html',
-    'MA': 'morocco.html', 'NG': 'nigeria.html', 'CL': 'chile.html'
-    'HR': 'croatia.html', 'SI': 'slovenia.html', 'XK': 'kosovo.html'
-};
+        // Ссылки на страницы стран
+        const countryPages = {
+            'RU': 'russia.html', 'US': 'usa.html', 'CN': 'china.html',
+            'DE': 'germany.html', 'JP': 'japan.html', 'FR': 'france.html',
+            'CA': 'canada.html', 'BR': 'brazil.html', 'AU': 'australia.html',
+            'IN': 'india.html', 'KZ': 'kazakhstan.html', 'AR': 'argentina.html',
+            'FI': 'finland.html', 'SE': 'sweden.html', 'NO': 'norway.html',
+            'EE': 'estonia.html', 'LV': 'latvia.html', 'LT': 'lithuania.html',
+            'BY': 'belarus.html', 'UA': 'ukraine.html', 'RO': 'romania.html',
+            'MD': 'moldova.html', 'PL': 'poland.html', 'BG': 'bulgaria.html',
+            'SK': 'slovakia.html', 'CZ': 'czechia.html', 'HU': 'hungary.html',
+            'DK': 'denmark.html', 'NL': 'netherlands.html', 'BE': 'belgium.html',
+            'GB': 'uk.html', 'IS': 'iceland.html', 'IE': 'ireland.html',
+            'PT': 'portugal.html', 'ES': 'spain.html', 'IT': 'italy.html',
+            'CH': 'switzerland.html', 'AT': 'austria.html', 'RS': 'serbia.html',
+            'GR': 'greece.html', 'AL': 'albania.html', 'MK': 'north-macedonia.html',
+            'BA': 'bosnia.html', 'ME': 'montenegro.html', 'TR': 'turkey.html',
+            'GE': 'georgia.html', 'AM': 'armenia.html', 'AZ': 'azerbaijan.html',
+            'UZ': 'uzbekistan.html', 'TM': 'turkmenistan.html', 'TJ': 'tajikistan.html',
+            'KG': 'kyrgyzstan.html', 'AF': 'afghanistan.html', 'PK': 'pakistan.html',
+            'NP': 'nepal.html', 'BD': 'bangladesh.html', 'MN': 'mongolia.html',
+            'IR': 'iran.html', 'IQ': 'iraq.html', 'SY': 'syria.html',
+            'IL': 'israel.html', 'SA': 'saudi-arabia.html', 'AE': 'uae.html',
+            'MM': 'myanmar.html', 'TH': 'thailand.html', 'LA': 'laos.html',
+            'VN': 'vietnam.html', 'KH': 'cambodia.html', 'LK': 'sri-lanka.html',
+            'MY': 'malaysia.html', 'ID': 'indonesia.html', 'PH': 'philippines.html',
+            'NZ': 'new-zealand.html', 'EG': 'egypt.html', 'LY': 'libya.html',
+            'KP': 'north-korea.html', 'KR': 'south-korea.html', 'CY': 'cyprus.html',
+            'DZ': 'algeria.html', 'ET': 'ethiopia.html', 'KE': 'kenya.html',
+            'ZA': 'south-africa.html', 'TZ': 'tanzania.html', 'CD': 'dr-congo.html',
+            'MA': 'morocco.html', 'NG': 'nigeria.html', 'CL': 'chile.html',
+            'HR': 'croatia.html', 'SI': 'slovenia.html', '_1': 'kosovo.html'
+        };
+
         // Проверяем, что библиотека загрузилась
         if (typeof jsVectorMap === 'undefined') {
             document.getElementById('info-box').innerHTML = '⚠️ Не удалось загрузить карту. Проверь интернет-соединение и обнови страницу.';
@@ -250,12 +250,12 @@
                     const russianName = countryNamesRu[code] || code;
                     
                     if (countryPages[code]) {
-                        infoBox.innerHTML = `🌍 Открываем страницу: <b>${russianName}</b>...`;
-                        setTimeout(() => {
+                        infoBox.innerHTML = '🌍 Открываем страницу: <b>' + russianName + '</b>...';
+                        setTimeout(function() {
                             window.open(countryPages[code], '_blank');
                         }, 300);
                     } else {
-                        infoBox.innerHTML = `⚠️ Информация о стране "<b>${russianName}</b>" пока не добавлена. Скоро появится!`;
+                        infoBox.innerHTML = '⚠️ Информация о стране "<b>' + russianName + '</b>" пока не добавлена. Скоро появится!';
                     }
                 }
             });
@@ -266,9 +266,9 @@
                 const infoBox = document.getElementById('info-box');
                 
                 if (countryPages[countryCode]) {
-                    infoBox.innerHTML = `🌍 Выделена страна: <b>${russianName}</b>. Нажми на неё, чтобы открыть страницу.`;
+                    infoBox.innerHTML = '🌍 Выделена страна: <b>' + russianName + '</b>. Нажми на неё, чтобы открыть страницу.';
                 } else {
-                    infoBox.innerHTML = `📍 Выделена страна: <b>${russianName}</b>. Информация о ней пока не добавлена.`;
+                    infoBox.innerHTML = '📍 Выделена страна: <b>' + russianName + '</b>. Информация о ней пока не добавлена.';
                 }
             }
         }
