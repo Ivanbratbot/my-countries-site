@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение стран</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js" defer></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: var(--back-link-bg);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .back-link:hover { background: var(--back-link-hover); }
+        h1 {
+            text-align: center;
+            color: var(--text-primary);
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        @media screen and (max-width: 768px) {
+            body { padding: 20px 10px; }
+            h1 { font-size: 32px; }
+            .subtitle { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="compare-container">
+        <a href="index.html" class="back-link">← Назад к списку стран</a>
+        
+        <h1>⚖️ Сравнение стран</h1>
+        <p class="subtitle">Выбери до 3 стран для сравнения</p>
+
+        <div class="compare-selectors">
+            <select id="country1" onchange="updateComparison()">
+                <option value="">-- Выбери страну 1 --</option>
+            </select>
+            <select id="country2" onchange="updateComparison()">
+                <option value="">-- Выбери страну 2 --</option>
+            </select>
+            <select id="country3" onchange="updateComparison()">
+                <option value="">-- Выбери страну 3 (опционально) --</option>
+            </select>
+        </div>
+
+        <div id="comparison-result">
+            <div class="compare-empty">
+                <div class="compare-empty-icon">🌍</div>
+                <p>Выбери страны выше, чтобы увидеть сравнение</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // База данных стран
+        const countries = {
+            'RU': { name: 'Россия', capital: 'Москва', population: '146 млн', area: '17.1 млн км²', gdp: '$2.2 трлн', language: 'Русский', currency: 'Рубль (₽)', government: 'Президентская республика', leader: 'Владимир Путин', flag: 'https://flagcdn.com/w320/ru.png' },
+            'US': { name: 'США', capital: 'Вашингтон', population: '335 млн', area: '9.83 млн км²', gdp: '$27 трлн', language: 'Английский', currency: 'Доллар ($)', government: 'Президентская республика', leader: 'Джо Байден', flag: 'https://flagcdn.com/w320/us.png' },
+            'CN': { name: 'Китай', capital: 'Пекин', population: '1.4 млрд', area: '9.6 млн км²', gdp: '$18 трлн', language: 'Китайский', currency: 'Юань (¥)', government: 'Однопартийная республика', leader: 'Си Цзиньпин', flag: 'https://flagcdn.com/w320/cn.png' },
+            'DE': { name: 'Германия', capital: 'Берлин', population: '84 млн', area: '357 тыс. км²', gdp: '$4.4 трлн', language: 'Немецкий', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Олаф Шольц', flag: 'https://flagcdn.com/w320/de.png' },
+            'JP': { name: 'Япония', capital: 'Токио', population: '124 млн', area: '378 тыс. км²', gdp: '$4.2 трлн', language: 'Японский', currency: 'Йена (¥)', government: 'Парламентская монархия', leader: 'Премьер: Фумио Кисида', flag: 'https://flagcdn.com/w320/jp.png' },
+            'FR': { name: 'Франция', capital: 'Париж', population: '68 млн', area: '643 тыс. км²', gdp: '$3 трлн', language: 'Французский', currency: 'Евро (€)', government: 'Полупрезидентская республика', leader: 'Эмманюэль Макрон', flag: 'https://flagcdn.com/w320/fr.png' },
+            'GB': { name: 'Великобритания', capital: 'Лондон', population: '67 млн', area: '243 тыс. км²', gdp: '$3.3 трлн', language: 'Английский', currency: 'Фунт стерлингов (£)', government: 'Парламентская монархия', leader: 'Премьер: Риши Сунак', flag: 'https://flagcdn.com/w320/gb.png' },
+            'IN': { name: 'Индия', capital: 'Нью-Дели', population: '1.43 млрд', area: '3.29 млн км²', gdp: '$3.7 трлн', language: 'Хинди, Английский', currency: 'Рупия (₹)', government: 'Парламентская республика', leader: 'Премьер: Нарендра Моди', flag: 'https://flagcdn.com/w320/in.png' },
+            'BR': { name: 'Бразилия', capital: 'Бразилиа', population: '216 млн', area: '8.51 млн км²', gdp: '$2.1 трлн', language: 'Португальский', currency: 'Реал (R$)', government: 'Президентская республика', leader: 'Луис Инасиу Лула да Силва', flag: 'https://flagcdn.com/w320/br.png' },
+            'CA': { name: 'Канада', capital: 'Оттава', population: '40 млн', area: '9.98 млн км²', gdp: '$2.1 трлн', language: 'Английский, Французский', currency: 'Канадский доллар (C$)', government: 'Парламентская монархия', leader: 'Премьер: Джастин Трюдо', flag: 'https://flagcdn.com/w320/ca.png' },
+            'AU': { name: 'Австралия', capital: 'Канберра', population: '26 млн', area: '7.69 млн км²', gdp: '$1.7 трлн', language: 'Английский', currency: 'Австралийский доллар (A$)', government: 'Парламентская монархия', leader: 'Премьер: Энтони Албаниз', flag: 'https://flagcdn.com/w320/au.png' },
+            'IT': { name: 'Италия', capital: 'Рим', population: '59 млн', area: '301 тыс. км²', gdp: '$2.2 трлн', language: 'Итальянский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Джорджа Мелони', flag: 'https://flagcdn.com/w320/it.png' },
+            'ES': { name: 'Испания', capital: 'Мадрид', population: '47.5 млн', area: '506 тыс. км²', gdp: '$1.6 трлн', language: 'Испанский', currency: 'Евро (€)', government: 'Парламентская монархия', leader: 'Премьер: Педро Санчес', flag: 'https://flagcdn.com/w320/es.png' },
+            'MX': { name: 'Мексика', capital: 'Мехико', population: '128 млн', area: '1.96 млн км²', gdp: '$1.4 трлн', language: 'Испанский', currency: 'Мексиканское песо ($)', government: 'Президентская республика', leader: 'Андрес Мануэль Лопес Обрадор', flag: 'https://flagcdn.com/w320/mx.png' },
+            'KR': { name: 'Южная Корея', capital: 'Сеул', population: '52 млн', area: '100 тыс. км²', gdp: '$1.87 трлн', language: 'Корейский', currency: 'Вона (₩)', government: 'Президентская республика', leader: 'Юн Сок Ёль', flag: 'https://flagcdn.com/w320/kr.png' },
+            'ID': { name: 'Индонезия', capital: 'Джакарта', population: '278 млн', area: '1.9 млн км²', gdp: '$1.4 трлн', language: 'Индонезийский', currency: 'Рупия (Rp)', government: 'Президентская республика', leader: 'Джоко Видодо', flag: 'https://flagcdn.com/w320/id.png' },
+            'TR': { name: 'Турция', capital: 'Анкара', population: '85 млн', area: '783 тыс. км²', gdp: '$1.1 трлн', language: 'Турецкий', currency: 'Турецкая лира (₺)', government: 'Президентская республика', leader: 'Реджеп Тайип Эрдоган', flag: 'https://flagcdn.com/w320/tr.png' },
+            'SA': { name: 'Саудовская Аравия', capital: 'Эр-Рияд', population: '36 млн', area: '2.15 млн км²', gdp: '$1.1 трлн', language: 'Арабский', currency: 'Риял (﷼)', government: 'Абсолютная монархия', leader: 'Король: Салман ибн Абдул-Азиз', flag: 'https://flagcdn.com/w320/sa.png' },
+            'AR': { name: 'Аргентина', capital: 'Буэнос-Айрес', population: '46 млн', area: '2.78 млн км²', gdp: '$640 млрд', language: 'Испанский', currency: 'Песо ($)', government: 'Президентская республика', leader: 'Хавьер Милей', flag: 'https://flagcdn.com/w320/ar.png' },
+            'EG': { name: 'Египет', capital: 'Каир', population: '112 млн', area: '1 млн км²', gdp: '$400 млрд', language: 'Арабский', currency: 'Фунт (E£)', government: 'Президентская республика', leader: 'Абдель Фаттах ас-Сиси', flag: 'https://flagcdn.com/w320/eg.png' },
+            'NG': { name: 'Нигерия', capital: 'Абуджа', population: '229 млн', area: '924 тыс. км²', gdp: '$470 млрд', language: 'Английский', currency: 'Найра (₦)', government: 'Федеративная республика', leader: 'Бола Тинубу', flag: 'https://flagcdn.com/w320/ng.png' },
+            'ZA': { name: 'ЮАР', capital: 'Претория', population: '63 млн', area: '1.22 млн км²', gdp: '$400 млрд', language: '11 официальных языков', currency: 'Рэнд (R)', government: 'Парламентская республика', leader: 'Сирил Рамафоса', flag: 'https://flagcdn.com/w320/za.png' },
+            'KZ': { name: 'Казахстан', capital: 'Астана', population: '19.6 млн', area: '2.72 млн км²', gdp: '$260 млрд', language: 'Казахский, Русский', currency: 'Тенге (₸)', government: 'Президентская республика', leader: 'Касым-Жомарт Токаев', flag: 'https://flagcdn.com/w320/kz.png' },
+            'UA': { name: 'Украина', capital: 'Киев', population: '37 млн', area: '603 тыс. км²', gdp: '$180 млрд', language: 'Украинский', currency: 'Гривна (₴)', government: 'Президентская республика', leader: 'Владимир Зеленский', flag: 'https://flagcdn.com/w320/ua.png' },
+            'PL': { name: 'Польша', capital: 'Варшава', population: '37 млн', area: '312 тыс. км²', gdp: '$810 млрд', language: 'Польский', currency: 'Злотый (zł)', government: 'Парламентская республика', leader: 'Премьер: Дональд Туск', flag: 'https://flagcdn.com/w320/pl.png' },
+            'NL': { name: 'Нидерланды', capital: 'Амстердам', population: '17.8 млн', area: '41.5 тыс. км²', gdp: '$1.1 трлн', language: 'Нидерландский', currency: 'Евро (€)', government: 'Парламентская монархия', leader: 'Премьер: Дик Схоф', flag: 'https://flagcdn.com/w320/nl.png' },
+            'BE': { name: 'Бельгия', capital: 'Брюссель', population: '11.7 млн', area: '30.5 тыс. км²', gdp: '$630 млрд', language: 'Нидерландский, Французский, Немецкий', currency: 'Евро (€)', government: 'Парламентская монархия', leader: 'Премьер: Александр Де Кро', flag: 'https://flagcdn.com/w320/be.png' },
+            'CH': { name: 'Швейцария', capital: 'Берн', population: '8.9 млн', area: '41.3 тыс. км²', gdp: '$900 млрд', language: 'Немецкий, Французский, Итальянский', currency: 'Франк (CHF)', government: 'Федеративная республика', leader: 'Президент: Виола Амхерд', flag: 'https://flagcdn.com/w320/ch.png' },
+            'AT': { name: 'Австрия', capital: 'Вена', population: '9.1 млн', area: '83.9 тыс. км²', gdp: '$520 млрд', language: 'Немецкий', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Александр Ван дер Беллен', flag: 'https://flagcdn.com/w320/at.png' },
+            'SE': { name: 'Швеция', capital: 'Стокгольм', population: '10.5 млн', area: '450 тыс. км²', gdp: '$590 млрд', language: 'Шведский', currency: 'Крона (kr)', government: 'Парламентская монархия', leader: 'Премьер: Ульф Кристерссон', flag: 'https://flagcdn.com/w320/se.png' },
+            'NO': { name: 'Норвегия', capital: 'Осло', population: '5.5 млн', area: '385 тыс. км²', gdp: '$580 млрд', language: 'Норвежский', currency: 'Крона (kr)', government: 'Парламентская монархия', leader: 'Премьер: Йонас Гар Стёре', flag: 'https://flagcdn.com/w320/no.png' },
+            'FI': { name: 'Финляндия', capital: 'Хельсинки', population: '5.6 млн', area: '338 тыс. км²', gdp: '$300 млрд', language: 'Финский, Шведский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Александр Стубб', flag: 'https://flagcdn.com/w320/fi.png' },
+            'DK': { name: 'Дания', capital: 'Копенгаген', population: '5.9 млн', area: '43 тыс. км²', gdp: '$400 млрд', language: 'Датский', currency: 'Крона (kr)', government: 'Парламентская монархия', leader: 'Премьер: Метте Фредериксен', flag: 'https://flagcdn.com/w320/dk.png' },
+            'PT': { name: 'Португалия', capital: 'Лиссабон', population: '10.3 млн', area: '92.2 тыс. км²', gdp: '$300 млрд', language: 'Португальский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Луиш Монтенегру', flag: 'https://flagcdn.com/w320/pt.png' },
+            'GR': { name: 'Греция', capital: 'Афины', population: '10.4 млн', area: '132 тыс. км²', gdp: '$250 млрд', language: 'Греческий', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Кириакос Мицотакис', flag: 'https://flagcdn.com/w320/gr.png' },
+            'CZ': { name: 'Чехия', capital: 'Прага', population: '10.8 млн', area: '78.9 тыс. км²', gdp: '$330 млрд', language: 'Чешский', currency: 'Крона (Kč)', government: 'Парламентская республика', leader: 'Президент: Петр Павел', flag: 'https://flagcdn.com/w320/cz.png' },
+            'RO': { name: 'Румыния', capital: 'Бухарест', population: '19 млн', area: '238 тыс. км²', gdp: '$350 млрд', language: 'Румынский', currency: 'Лей (lei)', government: 'Полупрезидентская республика', leader: 'Президент: Клаус Йоханнис', flag: 'https://flagcdn.com/w320/ro.png' },
+            'HU': { name: 'Венгрия', capital: 'Будапешт', population: '9.6 млн', area: '93 тыс. км²', gdp: '$200 млрд', language: 'Венгерский', currency: 'Форинт (Ft)', government: 'Парламентская республика', leader: 'Премьер: Виктор Орбан', flag: 'https://flagcdn.com/w320/hu.png' },
+            'BY': { name: 'Беларусь', capital: 'Минск', population: '9.2 млн', area: '207.6 тыс. км²', gdp: '$75 млрд', language: 'Белорусский, Русский', currency: 'Белорусский рубль (Br)', government: 'Президентская республика', leader: 'Александр Лукашенко', flag: 'https://flagcdn.com/w320/by.png' },
+            'IL': { name: 'Израиль', capital: 'Иерусалим', population: '9.9 млн', area: '22 тыс. км²', gdp: '$530 млрд', language: 'Иврит, Арабский', currency: 'Шекель (₪)', government: 'Парламентская республика', leader: 'Премьер: Биньямин Нетаньяху', flag: 'https://flagcdn.com/w320/il.png' },
+            'AE': { name: 'ОАЭ', capital: 'Абу-Даби', population: '9.5 млн', area: '83.6 тыс. км²', gdp: '$510 млрд', language: 'Арабский', currency: 'Дирхам (د.إ)', government: 'Федеративная монархия', leader: 'Президент: Мухаммад ибн Заид', flag: 'https://flagcdn.com/w320/ae.png' },
+            'TH': { name: 'Таиланд', capital: 'Бангкок', population: '71 млн', area: '513 тыс. км²', gdp: '$550 млрд', language: 'Тайский', currency: 'Бат (฿)', government: 'Конституционная монархия', leader: 'Премьер: Сета Тхависин', flag: 'https://flagcdn.com/w320/th.png' },
+            'VN': { name: 'Вьетнам', capital: 'Ханой', population: '99 млн', area: '331 тыс. км²', gdp: '$470 млрд', language: 'Вьетнамский', currency: 'Донг (₫)', government: 'Однопартийная республика', leader: 'Президент: То Лам', flag: 'https://flagcdn.com/w320/vn.png' },
+            'PH': { name: 'Филиппины', capital: 'Манила', population: '117 млн', area: '300 тыс. км²', gdp: '$470 млрд', language: 'Филиппинский, Английский', currency: 'Песо (₱)', government: 'Президентская республика', leader: 'Бонгбонг Маркос', flag: 'https://flagcdn.com/w320/ph.png' },
+            'MY': { name: 'Малайзия', capital: 'Куала-Лумпур', population: '34 млн', area: '331 тыс. км²', gdp: '$450 млрд', language: 'Малайский', currency: 'Ринггит (RM)', government: 'Парламентская монархия', leader: 'Премьер: Анвар Ибрагим', flag: 'https://flagcdn.com/w320/my.png' },
+            'SG': { name: 'Сингапур', capital: 'Сингапур', population: '5.9 млн', area: '733 км²', gdp: '$500 млрд', language: 'Английский, Малайский, Китайский, Тамильский', currency: 'Доллар (S$)', government: 'Парламентская республика', leader: 'Премьер: Лоуренс Вонг', flag: 'https://flagcdn.com/w320/sg.png' },
+            'NZ': { name: 'Новая Зеландия', capital: 'Веллингтон', population: '5.2 млн', area: '268 тыс. км²', gdp: '$250 млрд', language: 'Английский, Маори', currency: 'Доллар (NZ$)', government: 'Парламентская монархия', leader: 'Премьер: Кристофер Лаксон', flag: 'https://flagcdn.com/w320/nz.png' },
+            'CL': { name: 'Чили', capital: 'Сантьяго', population: '19.6 млн', area: '756 тыс. км²', gdp: '$340 млрд', language: 'Испанский', currency: 'Песо ($)', government: 'Президентская республика', leader: 'Габриэль Борич', flag: 'https://flagcdn.com/w320/cl.png' },
+            'PE': { name: 'Перу', capital: 'Лима', population: '34 млн', area: '1.29 млн км²', gdp: '$270 млрд', language: 'Испанский', currency: 'Соль (S/)', government: 'Президентская республика', leader: 'Дина Болуарте', flag: 'https://flagcdn.com/w320/pe.png' },
+            'CO': { name: 'Колумбия', capital: 'Богота', population: '52 млн', area: '1.14 млн км²', gdp: '$360 млрд', language: 'Испанский', currency: 'Песо ($)', government: 'Президентская республика', leader: 'Густаво Петро', flag: 'https://flagcdn.com/w320/co.png' },
+            'VE': { name: 'Венесуэла', capital: 'Каракас', population: '28 млн', area: '916 тыс. км²', gdp: '$100 млрд', language: 'Испанский', currency: 'Боливар (Bs)', government: 'Президентская республика', leader: 'Николас Мадуро', flag: 'https://flagcdn.com/w320/ve.png' },
+            'IR': { name: 'Иран', capital: 'Тегеран', population: '89 млн', area: '1.65 млн км²', gdp: '$400 млрд', language: 'Персидский', currency: 'Риял (﷼)', government: 'Исламская республика', leader: 'Президент: Масуд Пезешкиан', flag: 'https://flagcdn.com/w320/ir.png' },
+            'PK': { name: 'Пакистан', capital: 'Исламабад', population: '240 млн', area: '882 тыс. км²', gdp: '$350 млрд', language: 'Урду, Английский', currency: 'Рупия (₨)', government: 'Парламентская республика', leader: 'Президент: Асиф Али Зардари', flag: 'https://flagcdn.com/w320/pk.png' },
+            'BD': { name: 'Бангладеш', capital: 'Дакка', population: '170 млн', area: '148 тыс. км²', gdp: '$460 млрд', language: 'Бенгальский', currency: 'Така (৳)', government: 'Парламентская республика', leader: 'Президент: Мохаммад Шахабуддин', flag: 'https://flagcdn.com/w320/bd.png' },
+            'ET': { name: 'Эфиопия', capital: 'Аддис-Абеба', population: '126 млн', area: '1.1 млн км²', gdp: '$160 млрд', language: 'Амхарский', currency: 'Быр (Br)', government: 'Федеративная республика', leader: 'Премьер: Абий Ахмед', flag: 'https://flagcdn.com/w320/et.png' },
+            'KE': { name: 'Кения', capital: 'Найроби', population: '55 млн', area: '580 тыс. км²', gdp: '$120 млрд', language: 'Суахили, Английский', currency: 'Шиллинг (KSh)', government: 'Президентская республика', leader: 'Уильям Руто', flag: 'https://flagcdn.com/w320/ke.png' },
+            'MA': { name: 'Марокко', capital: 'Рабат', population: '38 млн', area: '447 тыс. км²', gdp: '$150 млрд', language: 'Арабский, Берберский', currency: 'Дирхам (د.م.)', government: 'Конституционная монархия', leader: 'Король: Мухаммед VI', flag: 'https://flagcdn.com/w320/ma.png' },
+            'DZ': { name: 'Алжир', capital: 'Алжир', population: '45 млн', area: '2.38 млн км²', gdp: '$240 млрд', language: 'Арабский, Берберский', currency: 'Динар (د.ج)', government: 'Президентская республика', leader: 'Абдельмаджид Теббун', flag: 'https://flagcdn.com/w320/dz.png' },
+            'LU': { name: 'Люксембург', capital: 'Люксембург', population: '660 тыс.', area: '2.6 тыс. км²', gdp: '$90 млрд', language: 'Люксембургский, Французский, Немецкий', currency: 'Евро (€)', government: 'Конституционная монархия', leader: 'Великий герцог: Анри', flag: 'https://flagcdn.com/w320/lu.png' },
+            'IS': { name: 'Исландия', capital: 'Рейкьявик', population: '390 тыс.', area: '103 тыс. км²', gdp: '$30 млрд', language: 'Исландский', currency: 'Крона (kr)', government: 'Парламентская республика', leader: 'Президент: Халльдоур Аусгримссон', flag: 'https://flagcdn.com/w320/is.png' },
+            'IE': { name: 'Ирландия', capital: 'Дублин', population: '5.1 млн', area: '70.3 тыс. км²', gdp: '$550 млрд', language: 'Ирландский, Английский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Саймон Харрис', flag: 'https://flagcdn.com/w320/ie.png' },
+            'MN': { name: 'Монголия', capital: 'Улан-Батор', population: '3.4 млн', area: '1.56 млн км²', gdp: '$18 млрд', language: 'Монгольский', currency: 'Тугрик (₮)', government: 'Парламентская республика', leader: 'Президент: Ухнаагийн Хурэлсух', flag: 'https://flagcdn.com/w320/mn.png' },
+            'NP': { name: 'Непал', capital: 'Катманду', population: '30 млн', area: '147 тыс. км²', gdp: '$40 млрд', language: 'Непальский', currency: 'Рупия (₨)', government: 'Федеративная республика', leader: 'Президент: Рам Чандра Паудел', flag: 'https://flagcdn.com/w320/np.png' },
+            'LK': { name: 'Шри-Ланка', capital: 'Шри-Джаяварденепура-Котте', population: '22 млн', area: '65.6 тыс. км²', gdp: '$85 млрд', language: 'Сингальский, Тамильский', currency: 'Рупия (Rs)', government: 'Президентская республика', leader: 'Президент: Ранил Викрамасингхе', flag: 'https://flagcdn.com/w320/lk.png' },
+            'AF': { name: 'Афганистан', capital: 'Кабул', population: '41 млн', area: '652 тыс. км²', gdp: '$14 млрд', language: 'Пушту, Дари', currency: 'Афгани (؋)', government: 'Исламский эмират', leader: 'Верховный лидер: Хайбатулла Ахундзада', flag: 'https://flagcdn.com/w320/af.png' },
+            'IQ': { name: 'Ирак', capital: 'Багдад', population: '45 млн', area: '438 тыс. км²', gdp: '$270 млрд', language: 'Арабский, Курдский', currency: 'Динар (ع.د)', government: 'Парламентская республика', leader: 'Президент: Абдул Латиф Рашид', flag: 'https://flagcdn.com/w320/iq.png' },
+            'SY': { name: 'Сирия', capital: 'Дамаск', population: '23 млн', area: '185 тыс. км²', gdp: '$12 млрд', language: 'Арабский', currency: 'Фунт (£S)', government: 'Президентская республика', leader: 'Президент: Ахмед аш-Шараа', flag: 'https://flagcdn.com/w320/sy.png' },
+            'JO': { name: 'Иордания', capital: 'Амман', population: '11.3 млн', area: '89.3 тыс. км²', gdp: '$50 млрд', language: 'Арабский', currency: 'Динар (د.ا)', government: 'Конституционная монархия', leader: 'Король: Абдалла II', flag: 'https://flagcdn.com/w320/jo.png' },
+            'QA': { name: 'Катар', capital: 'Доха', population: '2.7 млн', area: '11.6 тыс. км²', gdp: '$230 млрд', language: 'Арабский', currency: 'Риял (ر.ق)', government: 'Абсолютная монархия', leader: 'Эмир: Тамим бен Хамад', flag: 'https://flagcdn.com/w320/qa.png' },
+            'KW': { name: 'Кувейт', capital: 'Эль-Кувейт', population: '4.3 млн', area: '17.8 тыс. км²', gdp: '$160 млрд', language: 'Арабский', currency: 'Динар (د.ك)', government: 'Конституционная монархия', leader: 'Эмир: Мишааль аль-Ахмед', flag: 'https://flagcdn.com/w320/kw.png' },
+            'OM': { name: 'Оман', capital: 'Маскат', population: '4.6 млн', area: '310 тыс. км²', gdp: '$110 млрд', language: 'Арабский', currency: 'Риял (ر.ع.)', government: 'Абсолютная монархия', leader: 'Султан: Хайсам бен Тарик', flag: 'https://flagcdn.com/w320/om.png' },
+            'YE': { name: 'Йемен', capital: 'Сана', population: '34 млн', area: '528 тыс. км²', gdp: '$21 млрд', language: 'Арабский', currency: 'Риял (﷼)', government: 'Президентская республика', leader: 'Рашад аль-Алими', flag: 'https://flagcdn.com/w320/ye.png' },
+            'LB': { name: 'Ливан', capital: 'Бейрут', population: '5.5 млн', area: '10.4 тыс. км²', gdp: '$21 млрд', language: 'Арабский, Французский', currency: 'Фунт (ل.ل)', government: 'Парламентская республика', leader: 'Президент: Жозеф Аун', flag: 'https://flagcdn.com/w320/lb.png' },
+            'PS': { name: 'Палестина', capital: 'Рамалла', population: '5.4 млн', area: '6.2 тыс. км²', gdp: '$19 млрд', language: 'Арабский', currency: 'Шекель, Динар', government: 'Парламентская республика', leader: 'Президент: Махмуд Аббас', flag: 'https://flagcdn.com/w320/ps.png' },
+            'CY': { name: 'Кипр', capital: 'Никосия', population: '1.3 млн', area: '9.25 тыс. км²', gdp: '$32 млрд', language: 'Греческий, Турецкий', currency: 'Евро (€)', government: 'Президентская республика', leader: 'Президент: Никос Христодулидис', flag: 'https://flagcdn.com/w320/cy.png' },
+            'GE': { name: 'Грузия', capital: 'Тбилиси', population: '3.7 млн', area: '69.7 тыс. км²', gdp: '$30 млрд', language: 'Грузинский', currency: 'Лари (₾)', government: 'Парламентская республика', leader: 'Президент: Саломе Зурабишвили', flag: 'https://flagcdn.com/w320/ge.png' },
+            'AM': { name: 'Армения', capital: 'Ереван', population: '2.8 млн', area: '29.7 тыс. км²', gdp: '$23 млрд', language: 'Армянский', currency: 'Драм (֏)', government: 'Парламентская республика', leader: 'Президент: Ваагн Хачатурян', flag: 'https://flagcdn.com/w320/am.png' },
+            'AZ': { name: 'Азербайджан', capital: 'Баку', population: '10.2 млн', area: '86.6 тыс. км²', gdp: '$80 млрд', language: 'Азербайджанский', currency: 'Манат (₼)', government: 'Президентская республика', leader: 'Президент: Ильхам Алиев', flag: 'https://flagcdn.com/w320/az.png' },
+            'UZ': { name: 'Узбекистан', capital: 'Ташкент', population: '35 млн', area: '447 тыс. км²', gdp: '$90 млрд', language: 'Узбекский', currency: 'Сум (сўм)', government: 'Президентская республика', leader: 'Президент: Шавкат Мирзиёев', flag: 'https://flagcdn.com/w320/uz.png' },
+            'KG': { name: 'Кыргызстан', capital: 'Бишкек', population: '7 млн', area: '200 тыс. км²', gdp: '$16 млрд', language: 'Кыргызский, Русский', currency: 'Сом (с)', government: 'Парламентская республика', leader: 'Президент: Садыр Жапаров', flag: 'https://flagcdn.com/w320/kg.png' },
+            'TJ': { name: 'Таджикистан', capital: 'Душанбе', population: '10.1 млн', area: '143 тыс. км²', gdp: '$13 млрд', language: 'Таджикский', currency: 'Сомони (SM)', government: 'Президентская республика', leader: 'Президент: Эмомали Рахмон', flag: 'https://flagcdn.com/w320/tj.png' },
+            'TM': { name: 'Туркменистан', capital: 'Ашхабад', population: '6.5 млн', area: '491 тыс. км²', gdp: '$55 млрд', language: 'Туркменский', currency: 'Манат (m)', government: 'Президентская республика', leader: 'Президент: Сердар Бердымухамедов', flag: 'https://flagcdn.com/w320/tm.png' },
+            'BT': { name: 'Бутан', capital: 'Тхимпху', population: '780 тыс.', area: '38.4 тыс. км²', gdp: '$3 млрд', language: 'Дзонг-кэ', currency: 'Нгултрум (Nu.)', government: 'Конституционная монархия', leader: 'Король: Джигме Кхесар Намгьял Вангчук', flag: 'https://flagcdn.com/w320/bt.png' },
+            'MV': { name: 'Мальдивы', capital: 'Мале', population: '520 тыс.', area: '298 км²', gdp: '$6 млрд', language: 'Дивехи', currency: 'Руфия (Rf)', government: 'Президентская республика', leader: 'Президент: Мохамед Муиззу', flag: 'https://flagcdn.com/w320/mv.png' },
+            'BN': { name: 'Бруней', capital: 'Бандар-Сери-Бегаван', population: '450 тыс.', area: '5.8 тыс. км²', gdp: '$15 млрд', language: 'Малайский', currency: 'Доллар (B$)', government: 'Абсолютная монархия', leader: 'Султан: Хассанал Болкиах', flag: 'https://flagcdn.com/w320/bn.png' },
+            'FJ': { name: 'Фиджи', capital: 'Сува', population: '940 тыс.', area: '18.3 тыс. км²', gdp: '$5 млрд', language: 'Английский, Фиджийский', currency: 'Доллар (FJ$)', government: 'Парламентская республика', leader: 'Премьер: Ситивени Рабука', flag: 'https://flagcdn.com/w320/fj.png' },
+            'PG': { name: 'Папуа-Новая Гвинея', capital: 'Порт-Морсби', population: '10 млн', area: '463 тыс. км²', gdp: '$33 млрд', language: 'Английский, Ток-писин', currency: 'Кина', government: 'Парламентская монархия', leader: 'Премьер: Джеймс Марапе', flag: 'https://flagcdn.com/w320/pg.png' },
+            'SB': { name: 'Соломоновы Острова', capital: 'Хониара', population: '740 тыс.', area: '28.4 тыс. км²', gdp: '$1.7 млрд', language: 'Английский', currency: 'Доллар (SI$)', government: 'Парламентская монархия', leader: 'Премьер: Джеремайя Манеле', flag: 'https://flagcdn.com/w320/sb.png' },
+            'VU': { name: 'Вануату', capital: 'Порт-Вила', population: '330 тыс.', area: '12.2 тыс. км²', gdp: '$1 млрд', language: 'Бислама, Английский, Французский', currency: 'Вату', government: 'Парламентская республика', leader: 'Премьер: Жослен Рован', flag: 'https://flagcdn.com/w320/vu.png' },
+            'MG': { name: 'Мадагаскар', capital: 'Антананариву', population: '30 млн', area: '587 тыс. км²', gdp: '$16 млрд', language: 'Малагасийский, Французский', currency: 'Ариари', government: 'Полупрезидентская республика', leader: 'Президент: Андри Радзуэлина', flag: 'https://flagcdn.com/w320/mg.png' },
+            'MU': { name: 'Маврикий', capital: 'Порт-Луи', population: '1.3 млн', area: '2 тыс. км²', gdp: '$15 млрд', language: 'Английский, Французский', currency: 'Рупия (₨)', government: 'Парламентская республика', leader: 'Премьер: Правинд Кумар Джуно', flag: 'https://flagcdn.com/w320/mu.png' },
+            'SC': { name: 'Сейшельские Острова', capital: 'Виктория', population: '100 тыс.', area: '459 км²', gdp: '$2 млрд', language: 'Креольский, Английский, Французский', currency: 'Рупия (₨)', government: 'Президентская республика', leader: 'Президент: Уэйвел Рамкалаван', flag: 'https://flagcdn.com/w320/sc.png' },
+            'MT': { name: 'Мальта', capital: 'Валлетта', population: '540 тыс.', area: '316 км²', gdp: '$20 млрд', language: 'Мальтийский, Английский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Роберт Абела', flag: 'https://flagcdn.com/w320/mt.png' },
+            'AD': { name: 'Андорра', capital: 'Андорра-ла-Велья', population: '80 тыс.', area: '468 км²', gdp: '$4 млрд', language: 'Каталанский', currency: 'Евро (€)', government: 'Парламентское княжество', leader: 'Соправители: Эмманюэль Макрон и Жоан Энрик Вивес', flag: 'https://flagcdn.com/w320/ad.png' },
+            'MC': { name: 'Монако', capital: 'Монако', population: '39 тыс.', area: '2 км²', gdp: '$8 млрд', language: 'Французский', currency: 'Евро (€)', government: 'Конституционная монархия', leader: 'Князь: Альбер II', flag: 'https://flagcdn.com/w320/mc.png' },
+            'LI': { name: 'Лихтенштейн', capital: 'Вадуц', population: '39 тыс.', area: '160 км²', gdp: '$7 млрд', language: 'Немецкий', currency: 'Франк (CHF)', government: 'Конституционная монархия', leader: 'Князь: Ханс-Адам II', flag: 'https://flagcdn.com/w320/li.png' },
+            'SM': { name: 'Сан-Марино', capital: 'Сан-Марино', population: '34 тыс.', area: '61 км²', gdp: '$2 млрд', language: 'Итальянский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Капитаны-регенты', flag: 'https://flagcdn.com/w320/sm.png' },
+            'VA': { name: 'Ватикан', capital: 'Ватикан', population: '800', area: '0.44 км²', gdp: 'Н/Д', language: 'Итальянский, Латынь', currency: 'Евро (€)', government: 'Абсолютная теократическая монархия', leader: 'Папа Римский: Франциск', flag: 'https://flagcdn.com/w320/va.png' },
+            'EE': { name: 'Эстония', capital: 'Таллин', population: '1.4 млн', area: '45.2 тыс. км²', gdp: '$40 млрд', language: 'Эстонский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Кая Каллас', flag: 'https://flagcdn.com/w320/ee.png' },
+            'LV': { name: 'Латвия', capital: 'Рига', population: '1.9 млн', area: '64.6 тыс. км²', gdp: '$45 млрд', language: 'Латышский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Эвика Силиня', flag: 'https://flagcdn.com/w320/lv.png' },
+            'LT': { name: 'Литва', capital: 'Вильнюс', population: '2.9 млн', area: '65.3 тыс. км²', gdp: '$75 млрд', language: 'Литовский', currency: 'Евро (€)', government: 'Полупрезидентская республика', leader: 'Президент: Гитанас Науседа', flag: 'https://flagcdn.com/w320/lt.png' },
+            'HR': { name: 'Хорватия', capital: 'Загреб', population: '3.9 млн', area: '56.6 тыс. км²', gdp: '$80 млрд', language: 'Хорватский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Зоран Миланович', flag: 'https://flagcdn.com/w320/hr.png' },
+            'SI': { name: 'Словения', capital: 'Любляна', population: '2.1 млн', area: '20.3 тыс. км²', gdp: '$70 млрд', language: 'Словенский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Наташа Пирц Мусар', flag: 'https://flagcdn.com/w320/si.png' },
+            'SK': { name: 'Словакия', capital: 'Братислава', population: '5.4 млн', area: '49 тыс. км²', gdp: '$130 млрд', language: 'Словацкий', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Премьер: Роберт Фицо', flag: 'https://flagcdn.com/w320/sk.png' },
+            'BG': { name: 'Болгария', capital: 'София', population: '6.4 млн', area: '111 тыс. км²', gdp: '$100 млрд', language: 'Болгарский', currency: 'Лев (лв)', government: 'Парламентская республика', leader: 'Президент: Румен Радев', flag: 'https://flagcdn.com/w320/bg.png' },
+            'RS': { name: 'Сербия', capital: 'Белград', population: '6.6 млн', area: '88.4 тыс. км²', gdp: '$75 млрд', language: 'Сербский', currency: 'Динар (RSD)', government: 'Парламентская республика', leader: 'Президент: Александр Вучич', flag: 'https://flagcdn.com/w320/rs.png' },
+            'BA': { name: 'Босния и Герцеговина', capital: 'Сараево', population: '3.2 млн', area: '51.2 тыс. км²', gdp: '$27 млрд', language: 'Боснийский, Сербский, Хорватский', currency: 'Марка (KM)', government: 'Парламентская республика', leader: 'Председательство: Денис Беширович', flag: 'https://flagcdn.com/w320/ba.png' },
+            'AL': { name: 'Албания', capital: 'Тирана', population: '2.8 млн', area: '28.7 тыс. км²', gdp: '$25 млрд', language: 'Албанский', currency: 'Лек (L)', government: 'Парламентская республика', leader: 'Президент: Байрам Бегай', flag: 'https://flagcdn.com/w320/al.png' },
+            'MK': { name: 'Северная Македония', capital: 'Скопье', population: '1.8 млн', area: '25.7 тыс. км²', gdp: '$15 млрд', language: 'Македонский, Албанский', currency: 'Денар (ден)', government: 'Парламентская республика', leader: 'Президент: Гордана Силковска-Давкова', flag: 'https://flagcdn.com/w320/mk.png' },
+            'ME': { name: 'Черногория', capital: 'Подгорица', population: '620 тыс.', area: '13.8 тыс. км²', gdp: '$7 млрд', language: 'Черногорский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Яков Милатович', flag: 'https://flagcdn.com/w320/me.png' },
+            'MD': { name: 'Молдова', capital: 'Кишинёв', population: '2.5 млн', area: '33.8 тыс. км²', gdp: '$17 млрд', language: 'Румынский', currency: 'Лей (L)', government: 'Парламентская республика', leader: 'Президент: Майя Санду', flag: 'https://flagcdn.com/w320/md.png' },
+            'XK': { name: 'Косово', capital: 'Приштина', population: '1.8 млн', area: '10.9 тыс. км²', gdp: '$10 млрд', language: 'Албанский, Сербский', currency: 'Евро (€)', government: 'Парламентская республика', leader: 'Президент: Вьоса Османи', flag: 'https://flagcdn.com/w320/xk.png' },
+            'TN': { name: 'Тунис', capital: 'Тунис', population: '12.4 млн', area: '164 тыс. км²', gdp: '$50 млрд', language: 'Арабский', currency: 'Динар (د.ت)', government: 'Президентская республика', leader: 'Президент: Каис Саид', flag: 'https://flagcdn.com/w320/tn.png' },
+            'LY': { name: 'Ливия', capital: 'Триполи', population: '6.9 млн', area: '1.76 млн км²', gdp: '$45 млрд', language: 'Арабский', currency: 'Динар (LD)', government: 'Переходное правительство', leader: 'Премьер: Абдель Хамид Дбейбе', flag: 'https://flagcdn.com/w320/ly.png' },
+            'SD': { name: 'Судан', capital: 'Хартум', population: '48 млн', area: '1.86 млн км²', gdp: '$34 млрд', language: 'Арабский, Английский', currency: 'Фунт', government: 'Военный переходный совет', leader: 'Абдель Фаттах аль-Бурхан', flag: 'https://flagcdn.com/w320/sd.png' },
+            'SS': { name: 'Южный Судан', capital: 'Джуба', population: '11 млн', area: '619 тыс. км²', gdp: '$6 млрд', language: 'Английский, Арабский', currency: 'Фунт', government: 'Президентская республика', leader: 'Президент: Салва Киир', flag: 'https://flagcdn.com/w320/ss.png' },
+            'SO': { name: 'Сомали', capital: 'Могадишо', population: '18 млн', area: '638 тыс. км²', gdp: '$11 млрд', language: 'Сомалийский, Арабский', currency: 'Шиллинг', government: 'Федеративная республика', leader: 'Президент: Хасан Шейх Махмуд', flag: 'https://flagcdn.com/w320/so.png' },
+            'ER': { name: 'Эритрея', capital: 'Асмэра', population: '3.7 млн', area: '118 тыс. км²', gdp: '$2.5 млрд', language: 'Тигринья, Арабский', currency: 'Накфа', government: 'Президентская республика', leader: 'Президент: Исайяс Афеворки', flag: 'https://flagcdn.com/w320/er.png' },
+            'DJ': { name: 'Джибути', capital: 'Джибути', population: '1.1 млн', area: '23.2 тыс. км²', gdp: '$4 млрд', language: 'Французский, Арабский', currency: 'Франк', government: 'Президентская республика', leader: 'Президент: Исмаил Омар Гелле', flag: 'https://flagcdn.com/w320/dj.png' },
+            'RW': { name: 'Руанда', capital: 'Кигали', population: '14 млн', area: '26.3 тыс. км²', gdp: '$14 млрд', language: 'Киньяруанда, Французский, Английский', currency: 'Франк', government: 'Президентская республика', leader: 'Президент: Поль Кагаме', flag: 'https://flagcdn.com/w320/rw.png' },
+            'BI': { name: 'Бурунди', capital: 'Гитега', population: '13 млн', area: '27.8 тыс. км²', gdp: '$3 млрд', language: 'Кирунди, Французский', currency: 'Франк', government: 'Президентская республика', leader: 'Президент: Эварист Ндайишимие', flag: 'https://flagcdn.com/w320/bi.png' },
+            'UG': { name: 'Уганда', capital: 'Кампала', population: '49 млн', area: '241 тыс. км²', gdp: '$50 млрд', language: 'Английский, Суахили', currency: 'Шиллинг', government: 'Президентская республика', leader: 'Президент: Йовери Мусевени', flag: 'https://flagcdn.com/w320/ug.png' },
+            'TZ': { name: 'Танзания', capital: 'Додома', population: '68 млн', area: '945 тыс. км²', gdp: '$85 млрд', language: 'Суахили, Английский', currency: 'Шиллинг (TSh)', government: 'Президентская республика', leader: 'Президент: Самиа Сулуху Хасан', flag: 'https://flagcdn.com/w320/tz.png' },
+            'MZ': { name: 'Мозамбик', capital: 'Мапуту', population: '33 млн', area: '802 тыс. км²', gdp: '$20 млрд', language: 'Португальский', currency: 'Метикал', government: 'Президентская республика', leader: 'Президент: Филипе Ньюси', flag: 'https://flagcdn.com/w320/mz.png' },
+            'MW': { name: 'Малави', capital: 'Лилонгве', population: '21 млн', area: '119 тыс. км²', gdp: '$13 млрд', language: 'Английский, Чичева', currency: 'Квача', government: 'Президентская республика', leader: 'Президент: Лазарус Чаквера', flag: 'https://flagcdn.com/w320/mw.png' },
+            'ZM': { name: 'Замбия', capital: 'Лусака', population: '20 млн', area: '753 тыс. км²', gdp: '$30 млрд', language: 'Английский', currency: 'Квача', government: 'Президентская республика', leader: 'Президент: Хакаинде Хичилема', flag: 'https://flagcdn.com/w320/zm.png' },
+            'ZW': { name: 'Зимбабве', capital: 'Хараре', population: '16 млн', area: '391 тыс. км²', gdp: '$35 млрд', language: 'Английский, Шона, Ндебеле', currency: 'Доллар', government: 'Президентская республика', leader: 'Президент: Эммерсон Мнангагва', flag: 'https://flagcdn.com/w320/zw.png' },
+            'BW': { name: 'Ботсвана', capital: 'Габороне', population: '2.7 млн', area: '582 тыс. км²', gdp: '$22 млрд', language: 'Английский, Тсвана', currency: 'Пула', government: 'Парламентская республика', leader: 'Президент: Дуглас Мвумби', flag: 'https://flagcdn.com/w320/bw.png' },
+            'NA': { name: 'Намибия', capital: 'Виндхук', population: '2.6 млн', area: '824 тыс. км²', gdp: '$13 млрд', language: 'Английский', currency: 'Доллар', government: 'Президентская республика', leader: 'Президент: Нанголо Мбумба', flag: 'https://flagcdn.com/w320/na.png' },
+            'AO': { name: 'Ангола', capital: 'Луанда', population: '36 млн', area: '1.25 млн км²', gdp: '$100 млрд', language: 'Португальский', currency: 'Кванза', government: 'Президентская республика', leader: 'Президент: Жуан Лоренсу', flag: 'https://flagcdn.com/w320/ao.png' },
+            'CD': { name: 'ДР Конго', capital: 'Киншаса', population: '105 млн', area: '2.35 млн км²', gdp: '$70 млрд', language: 'Французский', currency: 'Франк (FC)', government: 'Полупрезидентская республика', leader: 'Президент: Феликс Чисекеди', flag: 'https://flagcdn.com/w320/cd.png' },
+            'CG': { name: 'Республика Конго', capital: 'Браззавиль', population: '6 млн', area: '342 тыс. км²', gdp: '$15 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Дени Сассу-Нгессо', flag: 'https://flagcdn.com/w320/cg.png' },
+            'GA': { name: 'Габон', capital: 'Либревиль', population: '2.4 млн', area: '268 тыс. км²', gdp: '$20 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Переходное правительство', leader: 'Брис Клотер Олиги Нгема', flag: 'https://flagcdn.com/w320/ga.png' },
+            'GQ': { name: 'Экваториальная Гвинея', capital: 'Малабо', population: '1.7 млн', area: '28 тыс. км²', gdp: '$11 млрд', language: 'Испанский, Французский, Португальский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Теодоро Обианг', flag: 'https://flagcdn.com/w320/gq.png' },
+            'CM': { name: 'Камерун', capital: 'Яунде', population: '28 млн', area: '475 тыс. км²', gdp: '$50 млрд', language: 'Французский, Английский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Поль Бийя', flag: 'https://flagcdn.com/w320/cm.png' },
+            'CF': { name: 'ЦАР', capital: 'Банги', population: '5.7 млн', area: '623 тыс. км²', gdp: '$2.7 млрд', language: 'Французский, Санго', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Фостен-Арканж Туадера', flag: 'https://flagcdn.com/w320/cf.png' },
+            'TD': { name: 'Чад', capital: 'Нджамена', population: '18 млн', area: '1.28 млн км²', gdp: '$13 млрд', language: 'Французский, Арабский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Махамат Идрис Деби', flag: 'https://flagcdn.com/w320/td.png' },
+            'NE': { name: 'Нигер', capital: 'Ниамей', population: '27 млн', area: '1.27 млн км²', gdp: '$18 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Военная хунта', leader: 'Абдурахман Чиани', flag: 'https://flagcdn.com/w320/ne.png' },
+            'ML': { name: 'Мали', capital: 'Бамако', population: '23 млн', area: '1.24 млн км²', gdp: '$21 млрд', language: 'Французский, Бамбара', currency: 'Франк КФА', government: 'Переходное правительство', leader: 'Ассими Гоита', flag: 'https://flagcdn.com/w320/ml.png' },
+            'BF': { name: 'Буркина-Фасо', capital: 'Уагадугу', population: '23 млн', area: '274 тыс. км²', gdp: '$22 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Военная хунта', leader: 'Ибрагим Траоре', flag: 'https://flagcdn.com/w320/bf.png' },
+            'SN': { name: 'Сенегал', capital: 'Дакар', population: '18 млн', area: '197 тыс. км²', gdp: '$32 млрд', language: 'Французский, Волоф', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Бассиру Диомайе Файе', flag: 'https://flagcdn.com/w320/sn.png' },
+            'GN': { name: 'Гвинея', capital: 'Конакри', population: '14 млн', area: '246 тыс. км²', gdp: '$23 млрд', language: 'Французский', currency: 'Франк', government: 'Переходное правительство', leader: 'Мамуди Думбуя', flag: 'https://flagcdn.com/w320/gn.png' },
+            'GW': { name: 'Гвинея-Бисау', capital: 'Бисау', population: '2.1 млн', area: '36.1 тыс. км²', gdp: '$1.7 млрд', language: 'Португальский', currency: 'Франк КФА', government: 'Полупрезидентская республика', leader: 'Президент: Умару Сисоку Эмбало', flag: 'https://flagcdn.com/w320/gw.png' },
+            'SL': { name: 'Сьерра-Леоне', capital: 'Фритаун', population: '8.8 млн', area: '71.7 тыс. км²', gdp: '$4.5 млрд', language: 'Английский, Крио', currency: 'Леоне', government: 'Президентская республика', leader: 'Президент: Джулиус Маада Био', flag: 'https://flagcdn.com/w320/sl.png' },
+            'LR': { name: 'Либерия', capital: 'Монровия', population: '5.4 млн', area: '111 тыс. км²', gdp: '$4 млрд', language: 'Английский', currency: 'Доллар', government: 'Президентская республика', leader: 'Президент: Джозеф Боакаи', flag: 'https://flagcdn.com/w320/lr.png' },
+            'CI': { name: 'Кот-д\'Ивуар', capital: 'Ямусукро', population: '29 млн', area: '323 тыс. км²', gdp: '$78 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Алассан Уаттара', flag: 'https://flagcdn.com/w320/ci.png' },
+            'GH': { name: 'Гана', capital: 'Аккра', population: '34 млн', area: '239 тыс. км²', gdp: '$77 млрд', language: 'Английский', currency: 'Седи', government: 'Президентская республика', leader: 'Президент: Джон Драмани Махама', flag: 'https://flagcdn.com/w320/gh.png' },
+            'BJ': { name: 'Бенин', capital: 'Порто-Ново', population: '14 млн', area: '115 тыс. км²', gdp: '$20 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Патрис Талон', flag: 'https://flagcdn.com/w320/bj.png' },
+            'TG': { name: 'Того', capital: 'Ломе', population: '9 млн', area: '56.8 тыс. км²', gdp: '$9 млрд', language: 'Французский', currency: 'Франк КФА', government: 'Президентская республика', leader: 'Президент: Фор Гнассингбе', flag: 'https://flagcdn.com/w320/tg.png' },
+            'GM': { name: 'Гамбия', capital: 'Банжул', population: '2.7 млн', area: '11.3 тыс. км²', gdp: '$2.5 млрд', language: 'Английский', currency: 'Даласи', government: 'Президентская республика', leader: 'Президент: Адама Барроу', flag: 'https://flagcdn.com/w320/gm.png' },
+            'MR': { name: 'Мавритания', capital: 'Нуакшот', population: '4.9 млн', area: '1.03 млн км²', gdp: '$10 млрд', language: 'Арабский', currency: 'Угия', government: 'Президентская республика', leader: 'Президент: Мохаммед ульд Газуани', flag: 'https://flagcdn.com/w320/mr.png' },
+            'EH': { name: 'Западная Сахара', capital: 'Эль-Аюн', population: '600 тыс.', area: '266 тыс. км²', gdp: 'Н/Д', language: 'Арабский, Испанский', currency: 'Дирхам', government: 'Спорная территория', leader: 'Президент САДР: Брахим Гали', flag: 'https://flagcdn.com/w320/eh.png' },
+            'LS': { name: 'Лесото', capital: 'Масеру', population: '2.3 млн', area: '30.4 тыс. км²', gdp: '$2.5 млрд', language: 'Сесото, Английский', currency: 'Лоти', government: 'Парламентская монархия', leader: 'Король: Летсие III', flag: 'https://flagcdn.com/w320/ls.png' },
+            'SZ': { name: 'Эсватини', capital: 'Мбабане', population: '1.2 млн', area: '17.4 тыс. км²', gdp: '$5 млрд', language: 'Свати, Английский', currency: 'Лилангени', government: 'Абсолютная монархия', leader: 'Король: Мсвати III', flag: 'https://flagcdn.com/w320/sz.png' },
+            'MM': { name: 'Мьянма', capital: 'Нейпьидо', population: '54 млн', area: '677 тыс. км²', gdp: '$65 млрд', language: 'Бирманский', currency: 'Кьят (K)', government: 'Военная хунта', leader: 'Мин Аун Хлайн', flag: 'https://flagcdn.com/w320/mm.png' },
+            'LA': { name: 'Лаос', capital: 'Вьентьян', population: '7.5 млн', area: '237 тыс. км²', gdp: '$16 млрд', language: 'Лаосский', currency: 'Кип (₭)', government: 'Однопартийная республика', leader: 'Президент: Тхонглун Сисулит', flag: 'https://flagcdn.com/w320/la.png' },
+            'KH': { name: 'Камбоджа', capital: 'Пномпень', population: '17 млн', area: '181 тыс. км²', gdp: '$33 млрд', language: 'Кхмерский', currency: 'Риель (៛)', government: 'Конституционная монархия', leader: 'Премьер: Хун Манет', flag: 'https://flagcdn.com/w320/kh.png' },
+            'TL': { name: 'Восточный Тимор', capital: 'Дили', population: '1.3 млн', area: '14.9 тыс. км²', gdp: '$2 млрд', language: 'Тетум, Португальский', currency: 'Доллар США', government: 'Парламентская республика', leader: 'Президент: Жозе Рамуш-Орта', flag: 'https://flagcdn.com/w320/tl.png' },
+            'KP': { name: 'Северная Корея', capital: 'Пхеньян', population: '26 млн', area: '121 тыс. км²', gdp: '$32 млрд', language: 'Корейский', currency: 'Вона (₩)', government: 'Тоталитарная диктатура', leader: 'Верховный лидер: Ким Чен Ын', flag: 'https://flagcdn.com/w320/kp.png' },
+            'UY': { name: 'Уругвай', capital: 'Монтевидео', population: '3.4 млн', area: '176 тыс. км²', gdp: '$70 млрд', language: 'Испанский', currency: 'Песо ($)', government: 'Президентская республика', leader: 'Президент: Яманду Орасио', flag: 'https://flagcdn.com/w320/uy.png' },
+            'PY': { name: 'Парагвай', capital: 'Асунсьон', population: '6.8 млн', area: '407 тыс. км²', gdp: '$45 млрд', language: 'Испанский, Гуарани', currency: 'Гуарани (₲)', government: 'Президентская республика', leader: 'Президент: Сантьяго Пенья', flag: 'https://flagcdn.com/w320/py.png' },
+            'BO': { name: 'Боливия', capital: 'Сукре', population: '12 млн', area: '1.1 млн км²', gdp: '$45 млрд', language: 'Испанский, Кечуа, Аймара', currency: 'Боливиано (Bs)', government: 'Президентская республика', leader: 'Президент: Луис Арсе', flag: 'https://flagcdn.com/w320/bo.png' },
+            'EC': { name: 'Эквадор', capital: 'Кито', population: '18 млн', area: '284 тыс. км²', gdp: '$120 млрд', language: 'Испанский', currency: 'Доллар США', government: 'Президентская республика', leader: 'Президент: Даниэль Нобоа', flag: 'https://flagcdn.com/w320/ec.png' },
+            'CU': { name: 'Куба', capital: 'Гавана', population: '11 млн', area: '110 тыс. км²', gdp: '$100 млрд', language: 'Испанский', currency: 'Песо (CUP)', government: 'Однопартийная социалистическая республика', leader: 'Президент: Мигель Диас-Канель', flag: 'https://flagcdn.com/w320/cu.png' },
+            'DO': { name: 'Доминиканская Республика', capital: 'Санто-Доминго', population: '11 млн', area: '48.7 тыс. км²', gdp: '$120 млрд', language: 'Испанский', currency: 'Песо (RD$)', government: 'Президентская республика', leader: 'Президент: Луис Абинадер', flag: 'https://flagcdn.com/w320/do.png' },
+            'HT': { name: 'Гаити', capital: 'Порт-о-Пренс', population: '11.7 млн', area: '27.8 тыс. км²', gdp: '$20 млрд', language: 'Французский, Креольский', currency: 'Гурд (G)', government: 'Переходное правительство', leader: 'Ариэль Анри', flag: 'https://flagcdn.com/w320/ht.png' },
+            'JM': { name: 'Ямайка', capital: 'Кингстон', population: '2.8 млн', area: '10.9 тыс. км²', gdp: '$18 млрд', language: 'Английский', currency: 'Доллар (J$)', government: 'Парламентская монархия', leader: 'Премьер: Эндрю Холнесс', flag: 'https://flagcdn.com/w320/jm.png' },
+            'TT': { name: 'Тринидад и Тобаго', capital: 'Порт-оф-Спейн', population: '1.5 млн', area: '5.1 тыс. км²', gdp: '$30 млрд', language: 'Английский', currency: 'Доллар (TT$)', government: 'Парламентская республика', leader: 'Премьер: Кит Роули', flag: 'https://flagcdn.com/w320/tt.png' },
+            'BS': { name: 'Багамские Острова', capital: 'Нассау', population: '410 тыс.', area: '13.9 тыс. км²', gdp: '$14 млрд', language: 'Английский', currency: 'Доллар (B$)', government: 'Парламентская монархия', leader: 'Премьер: Филип Дэвис', flag: 'https://flagcdn.com/w320/bs.png' },
+            'BB': { name: 'Барбадос', capital: 'Бриджтаун', population: '280 тыс.', area: '430 км²', gdp: '$7 млрд', language: 'Английский', currency: 'Доллар (Bds$)', government: 'Парламентская республика', leader: 'Премьер: Миа Моттли', flag: 'https://flagcdn.com/w320/bb.png' },
+            'BZ': { name: 'Белиз', capital: 'Бельмопан', population: '410 тыс.', area: '22.9 тыс. км²', gdp: '$3 млрд', language: 'Английский', currency: 'Доллар (BZ$)', government: 'Парламентская монархия', leader: 'Премьер: Джонни Брисеньо', flag: 'https://flagcdn.com/w320/bz.png' },
+            'CR': { name: 'Коста-Рика', capital: 'Сан-Хосе', population: '5.2 млн', area: '51.1 тыс. км²', gdp: '$70 млрд', language: 'Испанский', currency: 'Колон (₡)', government: 'Президентская республика', leader: 'Президент: Родриго Чавес', flag: 'https://flagcdn.com/w320/cr.png' },
+            'PA': { name: 'Панама', capital: 'Панама', population: '4.5 млн', area: '75.4 тыс. км²', gdp: '$80 млрд', language: 'Испанский', currency: 'Бальбоа, Доллар США', government: 'Президентская республика', leader: 'Президент: Хосе Рауль Мулино', flag: 'https://flagcdn.com/w320/pa.png' },
+            'GT': { name: 'Гватемала', capital: 'Гватемала', population: '18 млн', area: '108.9 тыс. км²', gdp: '$95 млрд', language: 'Испанский', currency: 'Кетсаль (Q)', government: 'Президентская республика', leader: 'Президент: Бернардо Аревало', flag: 'https://flagcdn.com/w320/gt.png' },
+            'HN': { name: 'Гондурас', capital: 'Тегусигальпа', population: '10.6 млн', area: '112.5 тыс. км²', gdp: '$35 млрд', language: 'Испанский', currency: 'Лемпира (L)', government: 'Президентская республика', leader: 'Президент: Шиомара Кастро', flag: 'https://flagcdn.com/w320/hn.png' },
+            'NI': { name: 'Никарагуа', capital: 'Манагуа', population: '7 млн', area: '130.4 тыс. км²', gdp: '$17 млрд', language: 'Испанский', currency: 'Кордоба (C$)', government: 'Президентская республика', leader: 'Президент: Даниэль Ортега', flag: 'https://flagcdn.com/w320/ni.png' },
+            'SV': { name: 'Сальвадор', capital: 'Сан-Сальвадор', population: '6.3 млн', area: '21 тыс. км²', gdp: '$35 млрд', language: 'Испанский', currency: 'Доллар США, Биткоин', government: 'Президентская республика', leader: 'Президент: Найиб Букеле', flag: 'https://flagcdn.com/w320/sv.png' }
+        };
+
+        // Заполняем списки выбора
+        function populateSelects() {
+            const selects = ['country1', 'country2', 'country3'];
+            const sortedCountries = Object.entries(countries).sort((a, b) => a[1].name.localeCompare(b[1].name, 'ru'));
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                sortedCountries.forEach(([code, data]) => {
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = data.name;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Обновляем сравнение
+        function updateComparison() {
+            const country1Code = document.getElementById('country1').value;
+            const country2Code = document.getElementById('country2').value;
+            const country3Code = document.getElementById('country3').value;
+            
+            const selectedCountries = [country1Code, country2Code, country3Code].filter(code => code !== '');
+            
+            if (selectedCountries.length === 0) {
+                document.getElementById('comparison-result').innerHTML = `
+                    <div class="compare-empty">
+                        <div class="compare-empty-icon">🌍</div>
+                        <p>Выбери страны выше, чтобы увидеть сравнение</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="compare-grid">';
+            selectedCountries.forEach(code => {
+                const country = countries[code];
+                if (country) {
+                    html += `
+                        <div class="compare-country">
+                            <img src="${country.flag}" alt="Флаг ${country.name}">
+                            <h2>${country.name}</h2>
+                            <div class="capital">${country.capital}</div>
+                            <div class="compare-stats">
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Население</span>
+                                    <span class="compare-stat-value">${country.population}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Площадь</span>
+                                    <span class="compare-stat-value">${country.area}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">ВВП</span>
+                                    <span class="compare-stat-value">${country.gdp}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Язык</span>
+                                    <span class="compare-stat-value">${country.language}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Валюта</span>
+                                    <span class="compare-stat-value">${country.currency}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Форма правления</span>
+                                    <span class="compare-stat-value">${country.government}</span>
+                                </div>
+                                <div class="compare-stat">
+                                    <span class="compare-stat-label">Лидер</span>
+                                    <span class="compare-stat-value">${country.leader}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            html += '</div>';
+            
+            document.getElementById('comparison-result').innerHTML = html;
+        }
+
+        // Инициализация
+        populateSelects();
+    </script>
+</body>
+</html>
