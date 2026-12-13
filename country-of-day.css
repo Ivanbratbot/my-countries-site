@@ -1,0 +1,109 @@
+/* ===== СТРАНА ДНЯ ===== */
+.country-of-day {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(240, 240, 255, 0.6) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 25px;
+    padding: 30px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.country-of-day:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.country-of-day-flag {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+}
+
+.country-of-day-content {
+    flex: 1;
+}
+
+.country-of-day-label {
+    display: inline-block;
+    padding: 5px 15px;
+    background: #667eea;
+    color: white;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.country-of-day-name {
+    font-size: 32px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.country-of-day-fact {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.country-of-day-link {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.country-of-day-link:hover {
+    background: #5568d3;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media screen and (max-width: 768px) {
+    .country-of-day {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+    
+    .country-of-day-flag {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .country-of-day-name {
+        font-size: 26px;
+    }
+    
+    .country-of-day-fact {
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .country-of-day-name {
+        font-size: 22px;
+    }
+    
+    .country-of-day-flag {
+        width: 80px;
+        height: 80px;
+    }
+}
