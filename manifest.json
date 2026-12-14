@@ -1,0 +1,17 @@
+{
+    "name": "Энциклопедия стран мира",
+    "short_name": "Страны мира",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f5f7fa",
+    "theme_color": "#667eea",
+    "orientation": "portrait-primary",
+    "lang": "ru",
+    "icons": [
+        {
+            "src": "https://flagcdn.com/w320/un.png",
+            "sizes": "320x320",
+            "type": "image/png"
+        }
+    ]
+}
