@@ -2111,44 +2111,207 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-    <!-- ===== ПОДСКАЗКА ПРО VPN ===== -->
+<!-- ===== ПУЛЕНЕПРОБИВАЕМАЯ ПОДСКАЗКА VPN ===== -->
 <div id="vpn-banner" class="vpn-banner" style="display: none;">
     <div class="vpn-banner-content">
         <span class="vpn-icon">🌐</span>
-        <span class="vpn-text">Сайт работает лучше с включенным VPN</span>
+        <span class="vpn-text">Сайт работает стабильнее с включенным VPN</span>
         <button id="vpn-close" class="vpn-close-btn" aria-label="Закрыть">✕</button>
     </div>
 </div>
 
+<!-- ===== МОДАЛЬНОЕ ОКНО ДЛЯ РУЧНОЙ УСТАНОВКИ ===== -->
+<div id="install-modal" class="install-modal" style="display: none;">
+    <div class="install-modal-content">
+        <button id="modal-close" class="modal-close-btn">✕</button>
+        <div class="modal-icon">📲</div>
+        <h3>Как установить приложение</h3>
+        <p id="modal-instruction"></p>
+        <button id="modal-ok" class="modal-ok-btn">Понятно!</button>
+    </div>
+</div>
+
+<!-- ===== КНОПКА УСТАНОВКИ (видна всегда на мобильных) ===== -->
+<div id="install-container" style="display: none; text-align: center; margin: 25px auto; max-width: 400px;">
+    <button id="install-btn" class="install-main-btn">
+        <span>📲</span>
+        <span>Установить приложение</span</button>
+</div>
+
+<style>
+/* Стили для VPN баннера */
+.vpn-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    z-index: 999999; /* Максимальный приоритет */
+    width: 90%;
+    max-width: 500px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none; /* Чтобы не мешал, пока скрыт */
+}
+.vpn-banner.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.vpn-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+.vpn-icon { font-size: 24px; flex-shrink: 0; }
+.vpn-text { flex: 1; font-size: 14px; font-weight: 600; color: #333; line-height: 1.4; }
+.vpn-close-btn {
+    background: #f0f0f0; border: none; width: 28px; height: 28px;
+    border-radius: 50%; font-size: 14px; color: #666; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* Стили для кнопки установки */
+.install-main-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; border: none; border-radius: 30px; font-size: 16px;
+    font-weight: bold; cursor: pointer; box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+    width: 100%; justify-content: center;
+}
+
+/* Стили для модального окна */
+.install-modal {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6); z-index: 1000000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.install-modal.visible { opacity: 1; pointer-events: auto; }
+.install-modal-content {
+    background: white; border-radius: 20px; padding: 30px 25px;
+    max-width: 400px; width: 100%; text-align: center; position: relative;
+    transform: scale(0.9); transition: transform 0.3s;
+}
+.install-modal.visible .install-modal-content { transform: scale(1); }
+.modal-close-btn {
+    position: absolute; top: 15px; right: 15px; background: #f0f0f0;
+    border: none; width: 32px; height: 32px; border-radius: 50%;
+    font-size: 16px; cursor: pointer; color: #666;
+}
+.modal-icon { font-size: 48px; margin-bottom: 15px; }
+.install-modal-content h3 { margin: 0 0 15px 0; color: #222; font-size: 20px; }
+.install-modal-content p { margin: 0 0 25px 0; color: #555; font-size: 15px; line-height: 1.6; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 12px; }
+.modal-ok-btn {
+    padding: 12px 30px; background: #667eea; color: white; border: none;
+    border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
+}
+
+@media screen and (max-width: 480px) {
+    .vpn-banner { bottom: 15px; width: calc(100% - 30px); }
+    .vpn-banner-content { padding: 12px 16px; gap: 10px; }
+    .vpn-text { font-size: 13px; }
+}
+</style>
+
 <script>
-// ===== ЛОГИКА ПОДСКАЗКИ ПРО VPN =====
+// ===== УНИВЕРСАЛЬНАЯ ЛОГИКА =====
 (function() {
-    const banner = document.getElementById('vpn-banner');
-    const closeBtn = document.getElementById('vpn-close');
+    // 1. ЛОГИКА VPN БАННЕРА
+    const vpnBanner = document.getElementById('vpn-banner');
+    const vpnClose = document.getElementById('vpn-close');
     
-    // Проверяем, закрывал ли пользователь эту подсказку ранее
-    const isDismissed = localStorage.getItem('vpn-banner-dismissed');
+    // Проверяем URL: если есть ?vpn=1, показываем принудительно (для тестов!)
+    const forceVpn = new URLSearchParams(window.location.search).has('vpn');
+    const isVpnDismissed = localStorage.getItem('vpn-dismissed');
     
-    // Если не закрывал, показываем через 2 секунды после загрузки
-    if (!isDismissed) {
+    if (!isVpnDismissed || forceVpn) {
         setTimeout(() => {
-            banner.style.display = 'flex';
-            // Небольшая задержка для плавной анимации появления
-            setTimeout(() => {
-                banner.classList.add('visible');
-            }, 50);
-        }, 2000);
+            vpnBanner.style.display = 'flex';
+            // Небольшая задержка для срабатывания CSS-анимации
+            requestAnimationFrame(() => {
+                vpnBanner.classList.add('visible');
+            });
+        }, 1500);
     }
     
-    // Обработчик закрытия
-    closeBtn.addEventListener('click', () => {
-        banner.classList.remove('visible');
-        setTimeout(() => {
-            banner.style.display = 'none';
-        }, 300); // Ждём окончания анимации исчезновения
-        
-        // Запоминаем, что пользователь закрыл подсказку
-        localStorage.setItem('vpn-banner-dismissed', 'true');
+    vpnClose.addEventListener('click', () => {
+        vpnBanner.classList.remove('visible');
+        setTimeout(() => { vpnBanner.style.display = 'none'; }, 400);
+        localStorage.setItem('vpn-dismissed', 'true');
+    });
+
+    // 2. ЛОГИКА КНОПКИ УСТАНОВКИ
+    const installContainer = document.getElementById('install-container');
+    const installBtn = document.getElementById('install-btn');
+    const installModal = document.getElementById('install-modal');
+    const modalInstruction = document.getElementById('modal-instruction');
+    const modalClose = document.getElementById('modal-close');
+    const modalOk = document.getElementById('modal-ok');
+    
+    let deferredPrompt = null;
+    const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
+    const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+    
+    // Показываем кнопку только на мобильных и если не установлено
+    if (isMobile && !isInstalled) {
+        installContainer.style.display = 'block';
+    }
+    
+    // Пытаемся перехватить нативное событие
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+    
+    // Функция показа инструкции
+    function showInstallInstructions() {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIOS) {
+            modalInstruction.innerHTML = '<strong>1.</strong> Нажми кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой ⬆️) внизу экрана.<br><br><strong>2.</strong> Прокрути меню вниз и выбери <strong>«На экран "Домой"»</strong>.';
+        } else {
+            modalInstruction.innerHTML = '<strong>1.</strong> Нажми <strong>⋮</strong> (три точки) в правом верхнем углу браузера.<br><br><strong>2.</strong> Выбери <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.';
+        }
+        installModal.style.display = 'flex';
+        requestAnimationFrame(() => {
+            installModal.classList.add('visible');
+        });
+    }
+    
+    // Клик по главной кнопке
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            // Пытаемся запустить нативную установку
+            try {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'dismissed') {
+                    showInstallInstructions(); // Если пользователь отменил, показываем инструкцию
+                }
+                deferredPrompt = null;
+            } catch (err) {
+                showInstallInstructions();
+            }
+        } else {
+            // Если нативная установка недоступна, сразу показываем инструкцию
+            showInstallInstructions();
+        }
+    });
+    
+    // Закрытие модального окна
+    function closeModal() {
+        installModal.classList.remove('visible');
+        setTimeout(() => { installModal.style.display = 'none'; }, 300);
+    }
+    modalClose.addEventListener('click', closeModal);
+    modalOk.addEventListener('click', closeModal);
+    installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) closeModal();
     });
 })();
 </script>
