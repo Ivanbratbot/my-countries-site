@@ -338,185 +338,97 @@ if ('serviceWorker' in navigator) {
         <p class="subtitle">Выбери страну, чтобы узнать о ней больше</p>
         <div id="country-of-day-container"></div>
 
-<!-- ===== УМНАЯ ПОДСКАЗКА УСТАНОВКИ ===== -->
-<div id="install-container" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);">
-    <div style="
-        background: white;
-        border-radius: 20px;
-        padding: 20px;
-        max-width: 500px;
-        margin: 0 auto;
-        box-shadow: 0 -5px 30px rgba(0,0,0,0.2);
-        position: relative;
-    ">
-        <!-- Крестик для закрытия -->
-        <button id="close-install" style="
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            background: #f0f0f0;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            font-size: 16px;
-            cursor: pointer;
-            color: #666;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        ">✕</button>
-        
-        <div style="text-align: center;">
-            <div id="install-icon" style="font-size: 50px; margin-bottom: 10px;">📱</div>
-            <h3 style="color: #222; margin: 0 0 10px 0; font-size: 18px;">Установи приложение!</h3>
-            <div id="install-instruction" style="color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 15px;"></div>
-            <button id="install-btn" style="
-                display: none;
-                padding: 12px 30px;
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                color: white;
-                border: none;
-                border-radius: 25px;
-                font-size: 16px;
-                font-weight: bold;
-                cursor: pointer;
-                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-                width: 100%;
-                max-width: 280px;
-            ">
-                📲 Установить приложение
-            </button>
-        </div>
-    </div>
+<!-- ===== КНОПКА УСТАНОВКИ ПРИЛОЖЕНИЯ ===== -->
+<div id="install-container" style="display: none; text-align: center; margin: 25px auto; max-width: 400px;">
+    <button id="install-btn" style="
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 32px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        transition: all 0.3s ease;
+    " onmouseover="this.style.transform='translateY(-2px) scale(1.02)'" onmouseout="this.style.transform='none'">
+        <span style="font-size: 22px;">📲</span>
+        <span>Установить приложение</span>
+    </button>
 </div>
 
-<style>
-@keyframes slideUp {
-    from { transform: translateY(100%); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-#install-container > div {
-    animation: slideUp 0.4s ease-out;
-}
-</style>
-
 <script>
-// ===== УМНАЯ ЛОГИКА УСТАНОВКИ =====
+// ===== ЛОГИКА КНОПКИ УСТАНОВКИ =====
 (function() {
     const installContainer = document.getElementById('install-container');
     const installBtn = document.getElementById('install-btn');
-    const installInstruction = document.getElementById('install-instruction');
-    const installIcon = document.getElementById('install-icon');
-    const closeBtn = document.getElementById('close-install');
     
     let deferredPrompt = null;
     
-    // Проверяем, не закрывал ли пользователь подсказку
-    const dismissed = localStorage.getItem('install-dismissed');
+    // Не показываем, если уже установлено
     const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
+    if (isInstalled) return;
     
-    // Если уже установлено или пользователь закрыл — не показываем
-    if (isInstalled || dismissed) return;
+    // Не показываем, если пользователь уже закрыл
+    const dismissed = localStorage.getItem('install-dismissed');
+    if (dismissed) return;
     
-    // Определяем тип устройства
-    const userAgent = navigator.userAgent.toLowerCase();
-    const isIOS = /iphone|ipad|ipod/.test(userAgent);
-    const isAndroid = /android/.test(userAgent);
-    const isSafari = /safari/.test(userAgent) && !/chrome|chromium|crios|fxios/.test(userAgent);
-    const isChrome = /chrome|crios/.test(userAgent);
+    // Показываем только на мобильных
+    const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (!isMobile) return;
     
-    console.log('🔍 Устройство:', { isIOS, isAndroid, isSafari, isChrome });
-    
-    // Перехватываем beforeinstallprompt СРАЗУ (до DOMContentLoaded)
+    // Перехватываем системное событие установки
     window.addEventListener('beforeinstallprompt', (e) => {
-        console.log('✅ beforeinstallprompt получен!');
+        console.log('✅ beforeinstallprompt получен');
         e.preventDefault();
         deferredPrompt = e;
-        
-        // Показываем кнопку установки
-        installBtn.style.display = 'inline-block';
-        installInstruction.innerHTML = 'Нажми кнопку ниже, чтобы установить приложение на свой телефон';
-        installIcon.textContent = '📲';
         installContainer.style.display = 'block';
     });
     
-    // Показываем подсказку через 3 секунды
-    setTimeout(() => {
-        if (isIOS && isSafari) {
-            // Инструкция для iPhone
-            installInstruction.innerHTML = `
-                <strong>1.</strong> Нажми кнопку <strong>«Поделиться»</strong> внизу экрана<br>
-                <strong>2.</strong> Прокрути вниз и выбери <strong>«На экран "Домой"»</strong>
-            `;
-            installIcon.textContent = '🍎';
-            installContainer.style.display = 'block';
-        } else if (isAndroid && isChrome) {
-            // Для Android Chrome — ждём системную кнопку
-            if (!deferredPrompt) {
-                installInstruction.innerHTML = `
-                    <strong>Альтернативный способ:</strong><br>
-                    Нажми <strong>⋮</strong> (три точки) в правом верхнем углу Chrome,<br>
-                    затем выбери <strong>«Установить приложение»</strong>
-                `;
-                installIcon.textContent = '🤖';
-                installContainer.style.display = 'block';
-            }
-        } else if (isIOS && !isSafari) {
-            // iOS в другом браузере
-            installInstruction.innerHTML = `
-                Для установки открой сайт в <strong>Safari</strong>,<br>
-                затем: <strong>«Поделиться» → «На экран "Домой"»</strong>
-            `;
-            installIcon.textContent = '🍎';
-            installContainer.style.display = 'block';
-        }
-    }, 3000);
-    
-    // Клик по кнопке установки
+    // Клик по кнопке
     installBtn.addEventListener('click', async () => {
-        console.log('🔘 Клик по кнопке установки');
-        
         if (!deferredPrompt) {
-            console.error('❌ deferredPrompt отсутствует!');
-            alert('К сожалению, автоматическая установка недоступна. Попробуй найти кнопку "Установить приложение" в меню браузера (⋮).');
+            // Если системная кнопка недоступна — показываем инструкцию
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIOS) {
+                alert('📱 На iPhone:\n\n1. Нажми кнопку «Поделиться» (⬆️) внизу экрана\n2. Выбери «На экран "Домой"»');
+            } else {
+                alert('📱 На Android:\n\n1. Нажми ⋮ (три точки) в правом верхнем углу\n2. Выбери «Установить приложение» или «Добавить на главный экран»');
+            }
             return;
         }
         
         try {
             deferredPrompt.prompt();
             const { outcome } = await deferredPrompt.userChoice;
-            console.log(`✅ Пользователь выбрал: ${outcome}`);
+            console.log('Выбор пользователя:', outcome);
             
             if (outcome === 'accepted') {
                 installContainer.style.display = 'none';
             }
-            
             deferredPrompt = null;
         } catch (error) {
-            console.error('❌ Ошибка установки:', error);
-            alert('Произошла ошибка при установке. Попробуй ещё раз или используй меню браузера.');
+            console.error('Ошибка:', error);
+            alert('Не удалось открыть окно установки. Попробуй через меню браузера (⋮).');
         }
     });
     
-    // Кнопка «Не сейчас» (крестик)
-    closeBtn.addEventListener('click', () => {
-        installContainer.style.display = 'none';
-        localStorage.setItem('install-dismissed', 'true');
-        console.log('❌ Пользователь закрыл подсказку');
-    });
-    
-    // Если приложение установилось — скрываем подсказку
+    // Если приложение установилось — скрываем
     window.addEventListener('appinstalled', () => {
         installContainer.style.display = 'none';
         console.log('✅ Приложение установлено!');
     });
     
-    // Отладка: проверяем, поддерживается ли установка
-    if (!('beforeinstallprompt' in window)) {
-        console.warn('⚠️ beforeinstallprompt не поддерживается в этом браузере');
-    }
+    // Fallback: если через 5 секунд beforeinstallprompt не пришёл — всё равно показываем кнопку (для iOS)
+    setTimeout(() => {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIOS && installContainer.style.display === 'none') {
+            installContainer.style.display = 'block';
+        }
+    }, 5000);
 })();
 </script>
 
