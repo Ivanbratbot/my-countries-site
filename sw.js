@@ -1,8 +1,6 @@
-const CACHE_NAME = 'countries-encyclopedia-v1';
 const urlsToCache = [
     './',
-    './index.html',
-    './manifest.json'
+    './index.html'
 ];
 
 // ===== УСТАНОВКА SERVICE WORKER =====
