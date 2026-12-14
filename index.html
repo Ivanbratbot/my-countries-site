@@ -314,6 +314,87 @@
     0% { left: -100%; }
     100% { left: 100%; }
 }
+        /* ===== СТИЛИ ПОДСКАЗКИ ПРО VPN ===== */
+.vpn-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    z-index: 9999;
+    width: 90%;
+    max-width: 500px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vpn-banner.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.vpn-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.vpn-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.vpn-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+}
+
+.vpn-close-btn {
+    background: #f0f0f0;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.vpn-close-btn:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* Адаптивность для телефонов */
+@media screen and (max-width: 480px) {
+    .vpn-banner {
+        bottom: 15px;
+        width: calc(100% - 30px);
+    }
+    
+    .vpn-banner-content {
+        padding: 12px 16px;
+        gap: 10px;
+    }
+    
+    .vpn-text {
+        font-size: 13px;
+    }
+}
     </style>
     <link rel="stylesheet" href="country-of-day.css">
     <script src="country-of-day.js" defer></script>
@@ -2029,6 +2110,47 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+</script>
+    <!-- ===== ПОДСКАЗКА ПРО VPN ===== -->
+<div id="vpn-banner" class="vpn-banner" style="display: none;">
+    <div class="vpn-banner-content">
+        <span class="vpn-icon">🌐</span>
+        <span class="vpn-text">Сайт работает лучше с включенным VPN</span>
+        <button id="vpn-close" class="vpn-close-btn" aria-label="Закрыть">✕</button>
+    </div>
+</div>
+
+<script>
+// ===== ЛОГИКА ПОДСКАЗКИ ПРО VPN =====
+(function() {
+    const banner = document.getElementById('vpn-banner');
+    const closeBtn = document.getElementById('vpn-close');
+    
+    // Проверяем, закрывал ли пользователь эту подсказку ранее
+    const isDismissed = localStorage.getItem('vpn-banner-dismissed');
+    
+    // Если не закрывал, показываем через 2 секунды после загрузки
+    if (!isDismissed) {
+        setTimeout(() => {
+            banner.style.display = 'flex';
+            // Небольшая задержка для плавной анимации появления
+            setTimeout(() => {
+                banner.classList.add('visible');
+            }, 50);
+        }, 2000);
+    }
+    
+    // Обработчик закрытия
+    closeBtn.addEventListener('click', () => {
+        banner.classList.remove('visible');
+        setTimeout(() => {
+            banner.style.display = 'none';
+        }, 300); // Ждём окончания анимации исчезновения
+        
+        // Запоминаем, что пользователь закрыл подсказку
+        localStorage.setItem('vpn-banner-dismissed', 'true');
+    });
+})();
 </script>
 </body>
 </html>
