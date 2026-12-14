@@ -254,6 +254,59 @@
         padding: 15px;
     }
 }
+        /* ===== ЛЕНИВАЯ ЗАГРУЗКА ФЛАГОВ ===== */
+.lazy-flag {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+}
+
+.lazy-flag.loaded {
+    opacity: 1;
+}
+
+.eager-flag {
+    opacity: 0;
+    animation: fadeInFlag 0.6s ease-out forwards;
+}
+
+@keyframes fadeInFlag {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Эффект мерцания при загрузке */
+.lazy-flag:not(.loaded) {
+    position: relative;
+    overflow: hidden;
+}
+
+.lazy-flag:not(.loaded)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
     </style>
     <link rel="stylesheet" href="country-of-day.css">
     <script src="country-of-day.js" defer></script>
@@ -1793,5 +1846,75 @@
             
         
     </script>
+    <script>
+// ===== ЛЕНИВАЯ ЗАГРУЗКА ФЛАГОВ =====
+document.addEventListener('DOMContentLoaded', function() {
+    const allFlags = document.querySelectorAll('.country-card .flag');
+    
+    // Первые 12 флагов загружаем сразу (первый экран)
+    const LAZY_START_INDEX = 12;
+    
+    allFlags.forEach((img, index) => {
+        if (index >= LAZY_START_INDEX) {
+            // Сохраняем реальный src
+            const realSrc = img.getAttribute('src');
+            
+            // Устанавливаем пустой src и data-атрибут
+            img.setAttribute('data-src', realSrc);
+            img.setAttribute('src', 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect fill="%23e0e0e0" width="100" height="100"/%3E%3C/svg%3E');
+            img.setAttribute('loading', 'lazy');
+            img.setAttribute('decoding', 'async');
+            img.classList.add('lazy-flag');
+        } else {
+            // Первые флаги загружаем сразу с плавным появлением
+            img.setAttribute('decoding', 'async');
+            img.classList.add('eager-flag');
+        }
+    });
+    
+    // Используем IntersectionObserver для плавной загрузки
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const realSrc = img.getAttribute('data-src');
+                    
+                    if (realSrc) {
+                        // Создаём временное изображение для предзагрузки
+                        const tempImg = new Image();
+                        tempImg.onload = function() {
+                            img.src = realSrc;
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = realSrc;
+                        
+                        // Убираем data-src после загрузки
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                }
+            });
+        }, {
+            rootMargin: '100px 0px', // Начинаем загружать за 100px до появления
+            threshold: 0.01
+        });
+        
+        // Наблюдаем за всеми ленивыми флагами
+        document.querySelectorAll('.lazy-flag').forEach(img => {
+            imageObserver.observe(img);
+        });
+    } else {
+        // Fallback для старых браузеров — загружаем все сразу
+        document.querySelectorAll('.lazy-flag').forEach(img => {
+            const realSrc = img.getAttribute('data-src');
+            if (realSrc) {
+                img.src = realSrc;
+                img.classList.add('loaded');
+            }
+        });
+    }
+});
+</script>
 </body>
 </html>
