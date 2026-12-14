@@ -318,18 +318,17 @@
     <link rel="stylesheet" href="country-of-day.css">
     <script src="country-of-day.js" defer></script>
 </head>
-    <!-- ===== РЕГИСТРАЦИЯ SERVICE WORKER ===== -->
 <script>
+// ===== РЕГИСТРАЦИЯ SERVICE WORKER (БЕЗ ОШИБОК) =====
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-                console.log('✅ Service Worker зарегистрирован:', registration.scope);
-            })
-            .catch(error => {
-                console.log('❌ Ошибка регистрации SW:', error);
-            });
-    });
+    navigator.serviceWorker.register('./sw.js')
+        .then(registration => {
+            console.log('✅ Service Worker успешно зарегистрирован!');
+        })
+        .catch(error => {
+            // Если файла нет (404), мы просто предупреждаем в консоли, но сайт продолжает работать!
+            console.warn('⚠️ Файл sw.js не найден (404). Кнопка установки покажет ручную инструкцию.');
+        });
 }
 </script>
 <body>
