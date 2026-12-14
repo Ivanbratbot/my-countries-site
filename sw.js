@@ -1,12 +1,8 @@
-// ===== КОНФИГУРАЦИЯ КЭША =====
 const CACHE_NAME = 'countries-encyclopedia-v1';
 const urlsToCache = [
-    '/',
-    '/index.html',
-    '/map.html',
-    '/compare.html',
-    '/country-of-day.css',
-    '/country-of-day.js'
+    './',
+    './index.html',
+    './manifest.json'
 ];
 
 // ===== УСТАНОВКА SERVICE WORKER =====
